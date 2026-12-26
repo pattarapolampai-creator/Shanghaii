@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shanghai Hong Kong Trip</title>
+<meta name="claude:search" content="แผนเที่ยวเซี่ยงไฮ้และฮ่องกง 10 วัน 26 ธ.ค. 2026 – 4 ม.ค. 2027 ดูตารางรายวัน แผนที่กิจกรรม ที่พัก เที่ยวบิน และเคล็ดลับหน้างาน มีภาพประกอบ ใช้บนมือถือได้ สลับธีมและภาษาไทย/อังกฤษได้ Shanghai Hong Kong trip planner, travel itinerary.">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Shanghai and Hong Kong trip plan, 26 Dec 2026 – 4 Jan 2027: daily schedule, map, hotels and key times. แผนเที่ยวเซี่ยงไฮ้และฮ่องกงแบบรายวัน">
+<meta property="og:title" content="Shanghai & Hong Kong Trip">
+<meta property="og:description" content="Daily plan, map, hotels and key times · 26 Dec 2026 – 4 Jan 2027">
+<script>try{var t=localStorage.getItem("trip-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel — a pocket planner you check on the street
+   IDEA a metro line: every day is a station, the trip is one coloured route (Shanghai red, Hong Kong blue)
+   PICTURE overview = the route line of 10 stations + a strip of hotel nights; each day = its photo beside a big "time to remember"
+   COLOUR white ground, vermilion #c8102e leads, ink blue #12355b supports, gold #f2b134 accent; night theme = ink ground
+   TYPE Prompt (display) + IBM Plex Sans Thai (text)
+   LAYOUT laptop: sticky date rail, header text left / photo right, timeline + side notes; phone: photo, title, key time, timeline */
+:root{
+  --bg:#ffffff; --surface:#faf7f4; --surface-2:#f3eee9; --line:#e7e0d9;
+  --ink:#1c1714; --ink-2:#5c534d; --ink-3:#7a716a;
+  --red:#c8102e; --red-ink:#b00e28; --red-soft:#fde8eb;
+  --blue:#12355b; --blue-ink:#12355b; --blue-soft:#e6eef7;
+  --gold:#f2b134; --gold-ink:#8a5a00; --gold-soft:#fdf2db;
+  --on-red:#fff;
+  --shadow:0 1px 2px rgb(28 23 20/.06),0 8px 24px rgb(28 23 20/.06);
+  --r:16px;
+  --g:max(5vw,16px,env(safe-area-inset-left,0px));
+  --gr:max(5vw,16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1b2c; --surface:#13263b; --surface-2:#1a3049; --line:#253d58;
+  --ink:#f3efe9; --ink-2:#c3cbd5; --ink-3:#97a3b1;
+  --red:#ff5a6e; --red-ink:#ff8392; --red-soft:#3a1d2a;
+  --blue:#7fb2ea; --blue-ink:#9cc4ef; --blue-soft:#182f4a;
+  --gold:#f2b134; --gold-ink:#f5c560; --gold-soft:#33301f;
+  --on-red:#1a0a0d;
+  --shadow:0 1px 2px rgb(0 0 0/.3),0 8px 24px rgb(0 0 0/.25);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d1b2c; --surface:#13263b; --surface-2:#1a3049; --line:#253d58;
+  --ink:#f3efe9; --ink-2:#c3cbd5; --ink-3:#97a3b1;
+  --red:#ff5a6e; --red-ink:#ff8392; --red-soft:#3a1d2a;
+  --blue:#7fb2ea; --blue-ink:#9cc4ef; --blue-soft:#182f4a;
+  --gold:#f2b134; --gold-ink:#f5c560; --gold-soft:#33301f;
+  --on-red:#1a0a0d;
+  --shadow:0 1px 2px rgb(0 0 0/.3),0 8px 24px rgb(0 0 0/.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;letter-spacing:0}
+h1,h2,h3,h4{font-family:Prompt,"IBM Plex Sans Thai",sans-serif;margin:0;line-height:1.25;letter-spacing:0}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:var(--g);padding-right:var(--gr)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- top bar + date rail ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:31}
+.top{background:var(--bg)}
+.railbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding-block:12px 2px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.mark{width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
+.mark i{width:12px;height:12px;border-radius:50%;background:var(--bg)}
+.brand b{font:600 17px/1.2 Prompt,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .dates{margin-left:auto;font-size:14px;color:var(--ink-2);white-space:nowrap}
+.themebtn{display:inline-flex;align-items:center;gap:6px;flex:none;font:600 13.5px/1 "IBM Plex Sans Thai",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer}
+.themebtn:hover{border-color:var(--ink-3)}
+@media (max-width:640px){.themebtn span{display:none}.themebtn{padding:0 9px}.bar .dates{font-size:12.5px}}
+.rail{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-block:8px 10px;scrollbar-width:none;position:relative}
+.rail::-webkit-scrollbar{display:none}
+.tab{scroll-snap-align:start;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;min-height:52px;padding:4px 8px 13px;border-radius:14px;text-decoration:none;color:var(--ink-2);border:1px solid transparent;position:relative;transition:background .15s,color .15s}
+.tab:hover{background:var(--surface)}
+.tab .d{font:600 18px/1.1 Prompt,sans-serif;color:var(--ink)}
+.tab .m{font-size:12.5px;line-height:1.3}
+.tab::after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--c,var(--red));opacity:.9}
+.tab.ov{min-width:auto;padding:4px 14px;flex-direction:row;gap:6px;font-weight:600;color:var(--ink)}
+.tab.ov::after{display:none}
+.tab[aria-current="page"]{background:var(--red);color:var(--on-red)}
+.tab[aria-current="page"] .d{color:var(--on-red)}
+.tab[aria-current="page"]::after{background:var(--on-red)}
+.tab.today:not([aria-current="page"]){border-color:var(--gold)}
+.tab .now-flag{background:var(--gold);color:#3a2600;font-size:12px;font-weight:600;line-height:1.3;padding:0 6px;border-radius:8px}
+.tab.today .m{display:none}
+
+/* ---------- overview ---------- */
+.ov-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(24px,4vw,44px) 8px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--red-ink);background:var(--red-soft);padding:4px 12px;border-radius:999px}
+.ov-head h1,.dh h2{text-wrap:balance}
+.ov-head h1{font-size:clamp(34px,5.2vw,52px);line-height:1.12;margin:14px 0 10px;font-weight:700}
+.ov-head h1 em{font-style:normal;color:var(--red)}
+.ov-head .lead{font-size:17px;color:var(--ink-2);max-width:34em}
+.count{display:flex;align-items:baseline;gap:10px;margin-top:20px;flex-wrap:wrap}
+.count b{font:700 44px/1 Prompt,sans-serif;color:var(--red)}
+.count span{font-size:15px;color:var(--ink-2)}
+.photo{position:relative;border-radius:var(--r);overflow:hidden;background:var(--surface-2);aspect-ratio:16/10;box-shadow:var(--shadow);margin:0}
+.photo .bgi{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);max-width:none;object-fit:cover;filter:blur(18px) saturate(1.2);opacity:.7}
+.photo .fg{position:relative;width:100%;height:100%;object-fit:cover;display:block}
+.photo .fg.contain{object-fit:contain}
+.photo figcaption{position:absolute;right:8px;bottom:8px;font-size:12px;line-height:1.2;background:rgb(0 0 0/.55);color:#fff;padding:4px 8px;border-radius:8px}
+.photo figcaption a{color:#fff}
+.artfig svg{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+
+/* route of flights */
+.route{margin-top:22px;display:flex;align-items:center;gap:0;flex-wrap:wrap;row-gap:8px}
+.route .st{display:flex;flex-direction:column;align-items:center;min-width:44px}
+.route .st b{font:600 15px/1.2 Prompt,sans-serif}
+.route .st small{font-size:12px;color:var(--ink-3)}
+.route .st i{width:14px;height:14px;border-radius:50%;border:3px solid var(--c);background:var(--bg);margin-bottom:4px}
+.route .seg{flex:1 1 18px;min-width:18px;max-width:64px;height:4px;border-radius:2px;background:var(--c);margin-top:-22px}
+
+/* nights strip */
+.sec{padding-block:28px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sec-h h2{font-size:24px;font-weight:600}
+.sec-h p{font-size:14px;color:var(--ink-3)}
+.nights{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.nights .dl{font-size:12.5px;color:var(--ink-3);text-align:center;padding-bottom:2px}
+.stay{border-radius:12px;padding:12px 14px;background:var(--sc);color:var(--sf);min-width:0}
+.stay b{display:block;font:600 16px/1.3 Prompt,sans-serif;overflow-wrap:anywhere}
+.stay span{font-size:13px;opacity:.9}
+.s-a{--sc:var(--surface-2);--sf:var(--ink)}
+.s-b{--sc:var(--red);--sf:var(--on-red)}
+.s-c{--sc:var(--red-soft);--sf:var(--red-ink)}
+.s-d{--sc:var(--gold-soft);--sf:var(--gold-ink)}
+.s-e{--sc:var(--blue);--sf:var(--bg)}
+:root[data-theme="dark"] .s-e{--sf:#0d1b2c}
+
+/* stations list */
+.ov-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.line{list-style:none;margin:0;padding:0;position:relative}
+.line li{position:relative}
+.line a{display:grid;grid-template-columns:62px 28px minmax(0,1fr) auto;align-items:center;gap:10px;text-decoration:none;padding:10px 12px 10px 0;border-radius:14px;min-height:64px}
+.line a:hover{background:var(--surface)}
+.line .dt{text-align:right}
+.line .dt b{display:block;font:600 22px/1 Prompt,sans-serif}
+.line .dt span{font-size:12.5px;color:var(--ink-3)}
+.line .dot{position:relative;align-self:stretch;display:grid;place-items:center}
+.line .dot::before{content:"";position:absolute;top:-10px;bottom:-10px;left:50%;width:6px;margin-left:-3px;background:var(--c)}
+.line li:first-child .dot::before{top:50%}
+.line li:last-child .dot::before{bottom:50%}
+.line .dot i{position:relative;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--c)}
+.line .tx{min-width:0}
+.line .tx b{display:block;font:600 17px/1.35 Prompt,sans-serif}
+.line .tx span{display:block;font-size:14px;color:var(--ink-2);line-height:1.5}
+.line .go{color:var(--ink-3)}
+.line li.is-today a{background:var(--gold-soft)}
+.line li.is-today .dt b::after{content:"วันนี้";display:inline-block;margin-left:4px;font:600 12px/1 "IBM Plex Sans Thai",sans-serif;background:var(--gold);color:#3a2600;padding:3px 5px;border-radius:6px;vertical-align:middle}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-2);margin:0 0 6px 72px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:6px;border-radius:3px;background:var(--c)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 8px}
+.card+.card{margin-top:16px}
+.card h3{font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.kt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;text-decoration:none;padding:10px 0;border-top:1px solid var(--line)}
+.kt:first-of-type{border-top:0}
+.kt b{font:600 15px/1.4 Prompt,sans-serif;color:var(--red-ink);grid-row:span 2;min-width:88px}
+.kt strong{font-weight:600;font-size:15px}
+.kt span{font-size:14px;color:var(--ink-2)}
+.kt:hover strong{text-decoration:underline}
+.fl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;padding:10px 0;border-top:1px solid var(--line)}
+.fl:first-of-type{border-top:0}
+.fl code{min-width:66px;text-align:center;font:600 13px/1.6 Prompt,sans-serif;background:var(--blue-soft);color:var(--blue-ink);padding:1px 8px;border-radius:6px;align-self:start;margin-top:2px}
+.fl strong{font-weight:600;font-size:15px}
+.fl span{display:block;font-size:14px;color:var(--ink-2)}
+
+/* ---------- day view ---------- */
+.dh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(20px,4vw,44px);align-items:center;padding-block:clamp(22px,3.5vw,40px) 8px}
+.eyebrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
+.eyebrow .no{font:600 13px/1 Prompt,sans-serif;color:var(--on-red);background:var(--kc,var(--red));padding:5px 10px;border-radius:999px}
+.dh h2{font-size:clamp(30px,4.4vw,46px);font-weight:700;line-height:1.15;margin:12px 0 6px}
+.dh .sub{font-size:17px;color:var(--ink-2)}
+.brief{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:20px}
+.key{grid-row:span 2;background:var(--kc,var(--red));color:var(--on-red);border-radius:var(--r);padding:16px 18px}
+.key small{font-size:13px;font-weight:500;opacity:.92}
+.key b{display:block;font:700 clamp(26px,3.6vw,34px)/1.15 Prompt,sans-serif;margin:4px 0 6px}
+.key p{font-size:14.5px;line-height:1.55}
+.chip{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.chip svg{margin-top:3px;color:var(--blue)}
+.chip small{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.3}
+.chip b{display:block;font-weight:600;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+
+.dgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;padding-block:24px 8px}
+.dgrid h3.lbl{font-size:20px;font-weight:600;margin-bottom:10px}
+.tl{list-style:none;margin:0;padding:0}
+.ev{display:grid;grid-template-columns:96px 34px minmax(0,1fr);gap:0 12px;position:relative}
+.ev .t{font:600 15px/1.35 Prompt,sans-serif;text-align:right;padding-top:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ev .r{position:relative;display:flex;justify-content:center}
+.ev .r::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--line)}
+.ev:first-child .r::before{top:22px}
+.ev:last-child .r::before{bottom:calc(100% - 22px)}
+.ev .ic{position:relative;margin-top:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--k-soft);color:var(--k)}
+.ev .ic svg{width:16px;height:16px}
+.ev .b{padding:12px 0 16px;border-bottom:1px solid var(--line);min-width:0}
+.ev:last-child .b{border-bottom:0}
+.ev .tag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--k);line-height:1.4}
+.ev h4{font-size:17px;font-weight:600;line-height:1.4;margin:1px 0 2px}
+.ev p{font-size:15px;color:var(--ink-2);line-height:1.6}
+.ev .map{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;font-weight:600;color:var(--blue-ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;background:var(--bg)}
+.ev .map:hover{border-color:var(--blue)}
+.k-move{--k:var(--blue-ink);--k-soft:var(--blue-soft)}
+.k-meal{--k:var(--gold-ink);--k-soft:var(--gold-soft)}
+.k-see{--k:var(--red-ink);--k-soft:var(--red-soft)}
+.k-star{--k:var(--on-red);--k-soft:var(--red)}
+.k-star .tag{color:var(--red-ink)}
+.k-star .b{background:linear-gradient(90deg,var(--red-soft),transparent 85%);border-radius:12px;padding-left:12px;margin-left:-12px;border-bottom-color:transparent}
+.k-rest{--k:var(--ink-2);--k-soft:var(--surface-2)}
+.ev.past .ic,.ev.past .ea{opacity:.45}
+.ev.past h4,.ev.past .t,.ev.past .tag{color:var(--ink-3)}
+.ev.now .ic{box-shadow:0 0 0 4px var(--gold)}
+.ev.now .t::after{content:"ตอนนี้";display:block;margin:4px 0 0 auto;width:max-content;font:600 12px/1 "IBM Plex Sans Thai",sans-serif;background:var(--gold);color:#3a2600;padding:4px 6px;border-radius:6px}
+
+.side{display:flex;flex-direction:column;gap:16px}
+.warn{background:var(--gold-soft);border-radius:var(--r);padding:16px 18px;border-left:5px solid var(--gold)}
+.warn h3{font-size:16px;font-weight:600;display:flex;gap:8px;align-items:center;color:var(--gold-ink);margin-bottom:6px}
+.warn p{font-size:15px;line-height:1.6}
+.side .card+.card{margin-top:0}
+.tip{padding:0 18px}
+.tip summary{font:600 16px/1.4 Prompt,"IBM Plex Sans Thai",sans-serif;padding:13px 0;min-height:44px;cursor:pointer}
+.tip ul{margin:0;padding:0 0 14px 18px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.tip li{margin-top:5px}
+.tip a{color:var(--blue-ink);font-weight:600}
+.src a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;padding:10px 0;border-top:1px solid var(--line);min-height:44px}
+.src a:first-of-type{border-top:0}
+.src a:hover span{text-decoration:underline}
+.src a svg{color:var(--ink-3);margin-left:auto}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-block:20px 8px}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-height:72px;transition:border-color .15s,background .15s}
+.pager a:hover{border-color:var(--red);background:var(--surface)}
+.pager small{font-size:13px;color:var(--ink-3)}
+.pager b{font:600 16px/1.35 Prompt,sans-serif}
+.pager .nx{text-align:right;grid-column:2}
+.swipe-hint{display:none;text-align:center;font-size:13px;color:var(--ink-3);padding-bottom:4px}
+
+.foot{border-top:1px solid var(--line);margin-top:32px;padding-block:20px calc(24px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--ink-3)}
+.foot .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+
+/* ---------- map ---------- */
+:root{--water:#cfe0f1;--maptile:#f7f3ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--water:#1d4166;--maptile:#112236}}
+:root[data-theme="dark"]{--water:#1d4166;--maptile:#112236}
+.map-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:clamp(22px,3.5vw,36px) 12px}
+.map-head h2{font-size:clamp(30px,4.4vw,44px);font-weight:700}
+.map-head .sub{font-size:16px;color:var(--ink-2);margin-top:4px}
+.seg{display:flex;background:var(--surface-2);border-radius:999px;padding:4px;gap:2px;max-width:100%;overflow-x:auto}
+.seg button,.dayf button,.zoom button{font:inherit;cursor:pointer;border:0;background:none;color:var(--ink-2)}
+.seg button{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:var(--shadow)}
+.dayf{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.dayf::-webkit-scrollbar{display:none}
+.dayf button{flex:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;min-height:38px;display:inline-flex;align-items:center;gap:6px}
+.dayf button[data-mday]:not([data-mday=""])::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.dayf button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.map-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.mapbox{position:relative;width:100%;overflow:auto;border-radius:var(--r);background:var(--maptile);border:1px solid var(--line);overscroll-behavior:contain}
+.mapin{position:relative;min-width:100%}
+.mapwrap{position:relative}
+.mapbox.z1{overflow:hidden}
+.mcall{display:none}
+.mbtn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--blue-ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;background:var(--bg)}
+.mbtn:hover{border-color:var(--blue)}
+.mapin svg{position:absolute;inset:0;width:100%;height:100%}
+.river{fill:none;stroke:var(--water);stroke-linecap:round;stroke-linejoin:round}
+.sea{fill:var(--water)}
+.dtbox{fill:color-mix(in srgb,var(--red) 8%,transparent);stroke:var(--red);stroke-width:1.5;stroke-dasharray:6 4}
+.route{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:7 6;stroke-linecap:round;opacity:.75}
+.mlbl{position:absolute;transform:translate(-50%,-50%);font-size:12.5px;font-weight:500;color:var(--ink-3);white-space:nowrap;pointer-events:none}
+.dtjump{position:absolute;transform:translate(0,6px);font:600 12.5px/1 "IBM Plex Sans Thai";background:var(--red);color:var(--on-red);border:0;border-radius:8px;padding:6px 8px;cursor:pointer;white-space:nowrap}
+.scale{position:absolute;left:12px;bottom:10px;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--ink-2);width:40%}
+.scale i{height:6px;border:2px solid var(--ink-2);border-top:0}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:2px solid var(--maptile);display:grid;place-items:center;font:600 12.5px/1 Prompt,sans-serif;cursor:pointer;padding:0;background:var(--kc);color:var(--kt);box-shadow:0 1px 3px rgb(0 0 0/.25);transition:transform .15s,opacity .15s}
+.pin:hover{transform:translate(-50%,-50%) scale(1.15);z-index:3}
+.pin.approx{outline:2px dashed var(--kc);outline-offset:2px}
+.pin.dim{opacity:.22}
+.pin.sel{z-index:4;transform:translate(-50%,-50%) scale(1.3);box-shadow:0 0 0 4px var(--gold),0 2px 6px rgb(0 0 0/.3)}
+.pin.k-see,.pin-dot.k-see,.mtype.k-see{--kc:var(--red);--kt:var(--on-red)}
+.pin.k-shop,.pin-dot.k-shop,.mtype.k-shop{--kc:var(--blue);--kt:var(--bg)}
+.pin.k-meal,.pin-dot.k-meal,.mtype.k-meal{--kc:var(--gold);--kt:#3a2600}
+.pin.k-air,.pin-dot.k-air,.mtype.k-air{--kc:var(--ink-3);--kt:var(--bg)}
+.pin.k-hotel,.pin-dot.k-hotel,.mtype.k-hotel{--kc:var(--ink);--kt:var(--bg)}
+.map-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--ink-2)}
+.mlegend span{display:inline-flex;align-items:center;gap:6px}
+.pin-dot{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:var(--kc);color:var(--kt);font:600 12px/1 Prompt,sans-serif;font-style:normal;flex:none}
+.zoom{display:flex;gap:6px}
+.zoom button{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;font-size:22px;line-height:1;color:var(--ink);background:var(--bg)}
+.zoom button:disabled{opacity:.35;cursor:default}
+.mnote{font-size:13.5px;color:var(--ink-3);margin-top:8px}
+.map-side{display:flex;flex-direction:column;gap:16px;position:sticky;top:96px}
+.mdetail{padding-bottom:16px}
+.mdetail h3{font-size:20px;margin:6px 0 4px}
+.mdetail p{font-size:15px;color:var(--ink-2)}
+.mtype{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--kc);color:var(--kt)}
+.mdetail dl{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px 8px;margin:12px 0 0;font-size:14.5px}
+.mdetail dt{color:var(--ink-3);padding-top:2px}
+.mdetail dd{margin:0}
+.mdays{display:flex;flex-direction:column;gap:2px}
+.mdays a{color:var(--red-ink);font-weight:600;text-decoration:none}
+.mdays a:hover{text-decoration:underline}
+.warnline{display:flex;gap:6px;align-items:flex-start;font-size:13.5px!important;color:var(--gold-ink)!important;margin-top:10px}
+.warnline svg{margin-top:3px}
+
+.mlist{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+.mitem{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:9px 4px;cursor:pointer;border-radius:8px}
+.mlist li:first-child .mitem{border-top:0}
+.mitem:hover{background:var(--surface-2)}
+.mitem.sel{background:var(--gold-soft)}
+.mitem .pin-dot{width:24px;height:24px;margin-top:1px}
+.mitem b{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.mitem small{display:block;font-size:13px;color:var(--ink-3)}
+.unpinned p{font-size:14px;color:var(--ink-2);padding-bottom:10px}
+.maplink{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--blue-ink);text-decoration:none}
+.maplink:hover{text-decoration:underline}
+.maplink svg{width:15px;height:15px}
+@media (max-width:860px){.map-grid{grid-template-columns:1fr}.map-side{position:static}.mlist{max-height:none}}
+@media (max-width:860px){.mcall:not([hidden]){display:flex;align-items:center;gap:10px;position:absolute;left:8px;right:8px;bottom:8px;z-index:5;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);cursor:pointer}
+  .mcall span{flex:1;min-width:0}.mcall b{display:block;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mcall small{font-size:12.5px;color:var(--ink-3)}
+  .mcall em{font-style:normal;font-size:13px;font-weight:600;color:var(--blue-ink);white-space:nowrap}.mcall .pin-dot{width:16px;height:16px}}
+@media (max-width:640px){.pin{width:22px;height:22px;font-size:12px}.mlbl{font-size:12px}}
+
+/* ---------- illustrations ---------- */
+.art{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:12px}
+.ev .b.has-art{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:14px;align-items:start}
+.ev .ea{padding-top:4px}
+.ev .ea .art{box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.ev .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ev .links .map{margin-top:0}
+.ev.flash .b{animation:flash 1.4s ease}
+@keyframes flash{0%,40%{background:var(--gold-soft)}100%{background:transparent}}
+.strip-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.strip-h h3{font-size:20px;font-weight:600}
+.strip-h span{font-size:13.5px;color:var(--ink-3)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 6px;scrollbar-width:thin}
+.scard{display:flex;flex-direction:column;justify-content:flex-start;flex:0 0 172px;scroll-snap-align:start;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 8px 12px;cursor:pointer;min-width:0;transition:border-color .15s,transform .15s}
+.scard:hover{border-color:var(--red);transform:translateY(-2px)}
+.scard .art{border-radius:10px;flex:none}
+.scard .st-t{display:block;font:600 12.5px/1.3 Prompt,sans-serif;color:var(--red-ink);margin:8px 2px 2px}
+.scard b{display:block;font-size:14.5px;font-weight:600;line-height:1.35;margin:0 2px;overflow-wrap:anywhere}
+.mart{margin:-4px -4px 12px}
+.mart .art{border-radius:12px}
+.mlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media (max-width:640px){.ev .b.has-art{grid-template-columns:minmax(0,1fr) 84px;gap:10px}.scard{flex-basis:148px}}
+
+/* ---------- hotels ---------- */
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:4px}
+.hcard{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--sc);border-radius:14px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.hcard .hn{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.hcard h3{font-size:16px;font-weight:600;line-height:1.35}
+.hcard .zh{font-size:13.5px;color:var(--ink-3)}
+.hcard p{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink-2);line-height:1.5}
+.hcard p svg{margin-top:2px;width:16px;height:16px;color:var(--ink-3)}
+.hcard .hnote{color:var(--gold-ink)}
+.hcard .hnote svg{color:var(--gold-ink)}
+.hlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.hlinks .mbtn{min-height:36px;padding:6px 12px;font-size:13.5px}
+.hcard.s-a{--sc:var(--ink-3)}.hcard.s-b{--sc:var(--red)}.hcard.s-c{--sc:#f39aa8}.hcard.s-d{--sc:var(--gold)}.hcard.s-e{--sc:var(--blue)}
+.hsub{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.4;margin-top:2px}
+.hsub a{color:var(--blue-ink);font-weight:600}
+
+[data-view]{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media (max-width:860px){
+  .ov-head,.dh{grid-template-columns:1fr}
+  .dh .photo,.ov-head .photo{order:-1;aspect-ratio:16/9}
+  .ov-grid,.dgrid{grid-template-columns:1fr}
+  .side{position:static}
+}
+@media (max-width:640px){
+  .bar .dates{font-size:13px}
+  .tab{min-height:48px;min-width:50px}
+  .stay span{text-align:right}
+  .nights{grid-template-columns:1fr;gap:6px}
+  .nights .dl{display:none}
+  .stay{grid-column:auto!important;grid-row:auto!important;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .brief{grid-template-columns:1fr}
+  .key{grid-row:auto}
+  .ev{grid-template-columns:64px 30px minmax(0,1fr);gap:0 10px}
+  .ev .t{font-size:13.5px}
+  .ev .ic{width:26px;height:26px}
+  .line a{grid-template-columns:50px 24px minmax(0,1fr)}
+  .line .go{display:none}
+  .legend{margin-left:0}
+  .swipe-hint{display:block}
+  .pager b{font-size:15px}
+}
+/* ---------- language, driver card, next up, event tips ---------- */
+.langbtn{padding:0 13px}
+.bar .dates+.langbtn{margin-left:0}
+.nu{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:1px;margin-top:16px;background:var(--gold);border:1px solid var(--gold);border-radius:14px;overflow:hidden}
+.nu button{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;font:inherit;color:inherit;text-align:left;background:var(--gold-soft);border:0;padding:11px 14px;cursor:pointer;min-width:0}
+.nu small{display:flex;justify-content:space-between;gap:0 8px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--gold-ink);line-height:1.4}
+.nu b{display:block;font-size:15px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.etips{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.etip{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.etip summary{font-size:14.5px;font-weight:600;padding:10px 0;min-height:44px;cursor:pointer}
+.etip ul{list-style:disc;margin:0;padding:0 0 12px 18px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.etip li{margin-top:4px}
+.etip a{color:var(--blue-ink);font-weight:600}
+button.mbtn{font-family:inherit;cursor:pointer}
+.mbtn.sm{min-height:36px;padding:5px 12px;font-size:13.5px;margin-top:8px}
+.chip .mbtn svg{margin:0;color:inherit}
+.zhn{font-size:17px!important;color:var(--ink)!important;margin-bottom:4px}
+.drv{width:min(92vw,560px);border:0;border-radius:20px;padding:28px 24px 20px;background:#fff;color:#1c1714;text-align:center}
+.drv::backdrop{background:rgb(10 16 26/.65)}
+.drv-ask{font-size:20px;color:#5c534d}
+.drv-zh{font:700 clamp(32px,9.5vw,48px)/1.3 "PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;margin:14px 0;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.drv-en{font-size:15px;color:#5c534d}
+.drv-b{display:flex;gap:10px;margin-top:22px}
+.drv-b button{flex:1;font:600 16px/1.2 "IBM Plex Sans Thai",sans-serif;min-height:50px;border-radius:12px;cursor:pointer;border:1px solid #c8102e;background:#c8102e;color:#fff}
+.drv-b button+button{background:#fff;color:#1c1714;border-color:#d8cfc6}
+:root[lang="en"] .line li.is-today .dt b::after{content:"Today"}
+:root[lang="en"] .ev.now .t::after{content:"Now"}
+
+/* ---------- mobile ---------- */
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
+.bnav{display:none}
+html:not(.js) .bnav,html:not(.js) .themebtn,html:not(.js) [data-drv]{display:none!important}
+html:not(.js) [data-view]{scroll-margin-top:84px;animation:none}
+.pin::before{content:"";position:absolute;inset:-9px;border-radius:50%}
+@media (max-width:640px){
+  .bar{padding-block:10px 0}
+  .bar .dates{display:none}
+  .langbtn{margin-left:auto!important}
+  .themebtn{min-height:44px;min-width:44px;justify-content:center}
+  .rail .tab.ov{display:none}
+  .dh .photo{aspect-ratio:2/1}
+  .brand b{font-size:16px}
+  .rail{padding-block:6px 8px;gap:4px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .tab{min-height:50px;min-width:48px;padding:3px 6px 12px}
+  .tab .d{font-size:17px}.tab .m{font-size:12px}
+  .tab.ov{padding:3px 12px}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  .bnav{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}
+  .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;font:600 12px/1.2 "IBM Plex Sans Thai",sans-serif;color:var(--ink-2);text-decoration:none;background:none;border:0;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bnav svg{width:22px;height:22px}
+  .bnav .on{color:var(--red-ink);background:var(--red-soft)}
+  .bnav button:disabled{opacity:.3}
+  .bnav a:active,.bnav button:not(:disabled):active{background:var(--surface-2)}
+  .swipe-hint{display:none}
+  .foot{padding-bottom:20px}
+  /* timeline: time on its own line */
+  .ev{grid-template-columns:30px minmax(0,1fr);gap:0 12px}
+  .ev .r{grid-column:1;grid-row:1 / span 2}
+  .ev .t{grid-column:2;grid-row:1;text-align:left;padding-top:12px;font-size:14px;color:var(--ink-2)}
+  .ev .t small{font-size:11px}
+  .ev .b{grid-column:2;grid-row:2;padding-top:2px}
+  .ev .ic{margin-top:8px}
+  .ev:first-child .r::before{top:20px}
+  .ev.now .t::after{display:inline-block;margin:0 0 0 8px;vertical-align:1px}
+  .ev .b.has-art{grid-template-columns:minmax(0,1fr) 88px}
+  .ev h4{font-size:16.5px}
+  .ev p{font-size:14.5px}
+  .k-star .b{margin-left:-8px;padding-left:8px}
+  /* day header */
+  .dh{padding-top:16px;gap:16px}
+  .dh h2{margin-top:10px}
+  .brief{gap:8px;margin-top:16px}
+  .key{padding:14px 16px}
+  .strip-h{margin-top:16px}
+  .dgrid{padding-top:16px}
+  .pager{display:none}
+  .map-head{padding-top:16px}
+  .seg{width:100%}
+  .seg button{flex:1 1 auto;padding:8px 6px;font-size:13.5px}
+  .ov-head{padding-top:16px}
+  .count b{font-size:38px}
+}
+@media print{
+  .top,.railbar,.bnav,.themebtn,[data-drv],.nu,.pager,.swipe-hint,.foot{display:none!important}
+  [data-view][hidden]{display:block!important}
+  [data-view]{break-before:page}
+  .side{position:static}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".5"/><circle cx="15" cy="14" r=".5"/></symbol>
+  <symbol id="i-meal" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2M6 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></symbol>
+  <symbol id="i-see" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-rest" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3zM12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 11l1.6-4.4A2.5 2.5 0 0 1 9 5h6a2.5 2.5 0 0 1 2.4 1.6L19 11M4 11h16a1 1 0 0 1 1 1v5H3v-5a1 1 0 0 1 1-1zM5 17v2M19 17v2M7 14h.01M17 14h.01"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#overview"><span class="mark" aria-hidden="true"><i></i></span><b>เซี่ยงไฮ้ &amp; ฮ่องกง</b></a>
+      <span class="dates">26 ธ.ค. 2026 – 4 ม.ค. 2027</span>
+      <button type="button" class="themebtn langbtn" id="langbtn" lang="en" aria-label="Switch to English">EN</button>
+      <button type="button" class="themebtn" id="themebtn" aria-label="สลับธีม"><svg class="i" aria-hidden="true"><use href="#i-auto"/></svg><span>อัตโนมัติ</span></button>
+    </div>
+  </div>
+</header>
+<div class="railbar" id="railbar"><div class="wrap"><nav class="rail" id="rail" aria-label="ภาพรวมและวันเดินทาง"></nav></div></div>
+
+<main id="app"></main>
+<dialog class="drv" id="drv" aria-labelledby="drv-zh">
+  <p class="drv-ask" lang="zh-CN">请带我去这里，谢谢。</p>
+  <p class="drv-zh" id="drv-zh" lang="zh-CN"></p>
+  <p class="drv-en" id="drv-en"></p>
+  <div class="drv-b"><button type="button" id="drv-copy">คัดลอกชื่อจีน</button><button type="button" id="drv-close">ปิด</button></div>
+</dialog>
+<nav class="bnav" id="bnav" aria-label="เมนูหลัก">
+  <button type="button" data-step="-1" aria-label="วันก่อนหน้า"><svg class="i" aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-chev"/></svg><span>ก่อนหน้า</span></button>
+  <a href="#overview" data-nav="overview"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>ภาพรวม</span></a>
+  <a href="#map" data-nav="map"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>แผนที่</span></a>
+  <button type="button" data-step="1" aria-label="วันถัดไป"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg><span>ถัดไป</span></button>
+</nav>
+
+<footer class="foot"><div class="wrap"><span>เวลานัดหมายและเวลาเดินทางเป็นเวลาเป้าหมาย ตามเวลาท้องถิ่น · รอบเที่ยวบินอิงแผนการจอง</span><span>ปัดซ้าย–ขวา หรือกดปุ่มลูกศร เพื่อเปลี่ยนวัน</span></div></footer>
+
+<script src="en.js"></script>
+<script>
+(() => {
+document.documentElement.classList.add("js");
+const C = {tr:"var(--ink-3)", sh:"var(--red)", hk:"var(--blue)"};
+const DAYS = [
+ {id:"12-26",y:2026,m:12,d:26,dow:"ส.",dowL:"วันเสาร์",city:"tr",title:"กรุงเทพฯ → เซี่ยงไฮ้",sub:"เดินทางผ่านกวางโจว",short:"13:55 ออกจาก BKK · ต่อเครื่องที่ CAN",
+  key:["10:45–11:00","เป้าหมายถึงสุวรรณภูมิ ให้ถามเรื่องกระเป๋าต่อเครื่องที่เคาน์เตอร์ BKK"],hotel:"Joyful Star",move:"เที่ยวบิน 2 ช่วง",
+  note:"กรอก Arrival Card ของจีนให้เสร็จก่อนถึงกวางโจว เพราะผ่าน ตม. ที่ CAN · ที่ BKK ให้ถามเรื่องการส่งต่อกระเป๋า เพราะขั้นตอนขึ้นกับตั๋วและบริการที่สายการบินจัดให้",
+  src:[["China Southern · คู่มือต่อเครื่อง","https://www.csair.com/sg/en/tourguide/airport_service/transit_flow/flightsTwo_hub/transfers/internation_domestic/"]],
+  img:"https://www.chinaairlinetravel.com/airport-guide/guangzhou-baiyun-airport/t2.html",alt:"อาคารผู้โดยสาร 2 สนามบินกวางโจวไป๋หยุน",
+  ev:[["10:45–11:00","สนามบิน","ถึงสุวรรณภูมิ","เช็กอิน CZ8100 และถามว่าต้องรับกระเป๋าที่ CAN หรือส่งต่อถึง PVG"],
+      ["13:55–18:00","เที่ยวบิน","BKK → CAN","เวลาออกเป็นเวลาไทย ส่วนเวลาถึงเป็นเวลาจีน"],
+      ["18:00–20:00","ต่อเครื่อง","ผ่านขั้นตอนต่อเที่ยวบินในประเทศ","ใช้ Arrival Card ที่กรอกไว้ผ่าน ตม. แล้วทำตามขั้นตอนเรื่องกระเป๋าที่สายการบินแจ้ง"],
+      ["20:00–21:00","มื้อเย็น","มื้อเย็นที่สนามบิน CAN","กินหลังผ่านขั้นตอนต่อเครื่อง แล้วเดินไปเกต"],
+      ["22:00–00:25 +1","เที่ยวบิน","CAN → PVG T2","CZ3586 ถึงเซี่ยงไฮ้หลังเที่ยงคืนวันที่ 27 ธ.ค."]]},
+ {id:"12-27",y:2026,m:12,d:27,dow:"อา.",dowL:"วันอาทิตย์",city:"sh",title:"ตลาดคริสต์มาส",sub:"สวนยวี่หยวน · เมืองเก่า · Rockbund",short:"Yu Garden · Yuyuan Old Street · Rockbund 19:00–22:00",poster:true,
+  key:["22:00","ตลาดคริสต์มาส Rockbund ปิด — คืนสุดท้ายของงาน"],hotel:"Country Inn",move:"Metro สาย 10 + DiDi",
+  note:"Yu Garden เปิดราว 8:30–16:30 เข้าได้ถึงราว 16:00 ค่าเข้า ¥30 ช่วงหน้าหนาว ปิดวันจันทร์ ซื้อตั๋วหน้างานผ่าน QR หรือจองออนไลน์ได้ · วันอาทิตย์คนเยอะ ถ้าเหนื่อยให้ตัดเวลาถนนคนเดินก่อน อย่าตัดเวลาตลาดตอนค่ำ",
+  src:[["Shanghai · ประกาศ Rockbund","https://english.shanghai.gov.cn/en-LatestEvents/20261204/b526541fd36940a399b7f4a0641048de.html"]],
+  img:"https://english.shanghai.gov.cn/en-LatestEvents/20261204/b526541fd36940a399b7f4a0641048de.html",alt:"โปสเตอร์ Rockbund Winter Carnival",
+  tips:[["เมนูที่ XiaoQiu",["หมูสามชั้นตุ๋นน้ำแดง","ข้าวผัดกุ้ง","ปลาต้มสไตล์จีน","ผัดหอย","ติดตามเพจ “เที่ยวเองเซี่ยงไฮ้” ลด 10%"],"XiaoQiu"],
+    ["ทางออกสถานี",["XiaoQiu: People’s Square ทางออก 19","Yuyuan: Yuyuan Garden (สาย 10/14) ทางออก 1","ตลาดคริสต์มาส: East Nanjing Road ทางออก 6 เดิน 800 ม.","New Sukiyaki: Mosaic Mall ชั้น 3 ตรงข้าม Apple ฝั่งเดียวกับ H&M"]]],
+  ev:[["00:25–02:45","เดินทาง","PVG T2 → Joyful Star","ขึ้นรถโรงแรมที่ Gate 26 ชั้น 3 รถออกนาทีที่ 45 เช่น 01:45 หรือ 02:45 (โทร 021-61516803)"],
+      ["ถึง 10:30","พัก","พักและกินอาหารเช้าโรงแรม","อาหารเช้ารวมในห้อง เช็กเอาต์ก่อน 12:00"],
+      ["10:30–12:15","ย้ายโรงแรม","เข้าเมืองไป Country Inn","DiDi ตรงราว 1 ชม. หรือไปสถานี Lingkong Road สาย 2 (ราว 4 กม.) แล้วนั่งต่ออีกราว 1 ชม."],
+      ["12:45–13:45","มื้อกลางวัน","XiaoQiu Home Cooking","496 Tianjin Road · People’s Square ทางออก 19","https://www.amap.com/place/B0KDFX3HY8"],
+      ["14:00–15:00","เที่ยว","Yu Garden (สวนยวี่หยวน)","ไปหรือไม่ก็ได้ ตั๋วใน Klook ราว 153 บาท"],
+      ["15:00–16:30","เดินเที่ยว","Yuyuan Old Street","ถนนคนเดินและตลาดรอบสวน"],
+      ["17:15–18:45","มื้อเย็น","New Sukiyaki","Mosaic Mall ชั้น 3 กินก่อนไปตลาด เพราะตลาดปิด 22:00"],
+      ["19:00–22:00","ไฮไลต์","Rockbund Winter Carnival","East Nanjing Road ทางออก 6 เดิน 800 ม. คืนสุดท้ายของงาน"],
+      ["22:00 เป็นต้นไป","กลับที่พัก","กลับ Country Inn","ใช้ DiDi หรือแท็กซี่"]]},
+ {id:"12-28",pic:"12-29",y:2026,m:12,d:28,dow:"จ.",dowL:"วันจันทร์",city:"sh",title:"1000 Trees และ Jing’an",sub:"ตลาดเสื้อผ้า Qipu · 1000 Trees · วัดจิ้งอัน",short:"ตลาดเสื้อผ้า Qipu · 1000 Trees · วัดจิ้งอัน · Yilouyi",
+  key:["17:00","วัดจิ้งอันปิด ควรถึงวัดก่อน 15:30"],hotel:"Country Inn",move:"Metro สาย 12 และ 13 + DiDi",
+  note:"ถ้าช้อปที่ Qipu เพลิน ให้ลดเวลาใน 1000 Trees ก่อน อย่าให้ถึงวัดจิ้งอันช้ากว่า 15:30 · Muva สาขา CP Jing’an อยู่ใกล้วัด แวะวันนี้ได้ถ้าหาสาขาแถว Huaihai Road ไม่เจอ",
+  src:[["Muva · สาขา CP Jing’an","https://muvamuva.com/pages/shanghai-cp-jingan-store"]],
+  img:"https://sg.trip.com/moments/detail/shanghai-2-122011143/",alt:"อาคาร Tian An 1000 Trees ริมคลองซูโจว",
+  tips:[["จุดถ่ายรูป 1000 Trees",["1: ตรงไฟแดง เห็นตึกจากไกล ๆ","2: สะพานข้ามคลองซูโจว","3: ฝั่งตรงข้ามตึก เดินไกลแต่สวย",["คลิปตัวอย่าง","https://vt.tiktok.com/ZSGbQspJU/"]],"Tian An"],
+    ["ไหว้พระที่วัดจิ้งอัน",["ค่าเข้า 50 หยวน เด่นเรื่องงานและเงิน","ธูป 10 หยวน ไหว้ฟ้าดิน 4 ทิศแล้วขอพร","บอกชื่อ นามสกุล และวันเดือนปีเกิด","โยนเหรียญให้เข้าหม้อ พรจะสำเร็จ"],"วัดจิ้งอัน"],
+    ["สั่งที่ Jingmei",["สั่งผ่าน Alipay","บะหมี่แห้ง","ซี่โครงหมูตุ๋น","ไข่ต้ม"],"Jingmei"]],
+  ev:[["09:30–10:00","เดินทาง","Country Inn → Tiantong Road","Metro สาย 12 ลง Tiantong Road ทางออก 6"],
+      ["10:00–11:45","ช้อปปิ้ง","ตลาดเสื้อผ้า Qipu และตึก STC","ตึกแดงป้าย 新七浦服装市场"],
+      ["11:45–12:15","เดินทาง","ไป 1000 Trees","สาย 12 ต่อสาย 13 ที่ Hanzhong Road ลง Jiangning Road ทางออก 1"],
+      ["12:15–13:30","ถ่ายรูป","Tian An 1000 Trees","เก็บ 3 จุดถ่ายรูปแล้วเดินในห้าง"],
+      ["13:45–14:30","มื้อกลางวัน","Jingmei Wuxi Noodles","ห่างวัดจิ้งอันราว 1 กม. มื้อแรกของวัน"],
+      ["14:45–16:15","เที่ยว","วัดจิ้งอัน","ค่าเข้า 50 หยวน ปิด 17:00"],
+      ["16:15–17:45","พัก","พักหรือเดินห้างใกล้วัด","แวะ Muva สาขา CP Jing’an ได้"],
+      ["18:00–19:15","มื้อเย็น","Yilouyi Restaurant (一楼一)","ชั้นใต้ดินตึก Huasan · เป็ดย่าง ไก่ย่าง หมูแดง หมูกรอบ"],
+      ["19:30–20:15","กลับที่พัก","กลับ Country Inn",""]]},
+ {id:"12-29",pic:"12-28",y:2026,m:12,d:29,dow:"อ.",dowL:"วันอังคาร",city:"sh",title:"วัดหลงหัว ถนนและคาเฟ่",sub:"Longhua · Wukang · Anfu · Huaihai · Xintiandi",short:"วัดหลงหัว · Wukang · Anfu · Huaihai Road · Xintiandi",
+  key:["10:00","ออกจากโรงแรม ถ้าอยากมีเวลาช้อปมากขึ้นให้ออก 09:00"],hotel:"Country Inn",move:"Metro สาย 12 และ 11 + เดิน",
+  note:"วันนี้มีหลายร้าน ถ้าเวลาไม่พอให้เลือกร้านที่อยากไปจริง ๆ ก่อน · ถ้าหิวก่อนบ่ายสอง ย้ายมื้อแรกขึ้นมาก่อน Pushing Coffee · Muva แถว Huaihai Road ยังไม่ยืนยันว่ามีสาขา ให้เช็กใน Amap",
+  src:[["Amap · หมุดร้านมื้อแรก","https://surl.amap.com/1XcCj3Andt6"]],
+  img:"https://you.ctrip.com/sight/shanghai2/132515.html",alt:"ตึก Wukang Mansion หัวมุมถนน",
+  tips:[["ไหว้พระที่วัดหลงหัว",["ธูป 3 ดอก 20 หยวน เดินรอบเจดีย์ 3 รอบตามเข็มนาฬิกา","บอกชื่อ นามสกุล และวันเดือนปีเกิดให้ชัด","พระสังกัจจายน์: ความสุข สมหวัง โชคลาภ","พระมัญชุศรี ถือดอกบัว: การเรียน การสอบ สติปัญญา","เทพเหวยถัว ท้าวดาบ: ปัดเป่าอุปสรรค คุ้มครองภัย","พระกษิติครรภ์: ครอบครัว สุขภาพผู้สูงอายุ","กวนอู เคราดำ: ธุรกิจ ค้าขาย อำนาจบารมี","กวนอิมไม้สีดำ: สุขภาพ ปลอดภัย เมตตา พ้นทุกข์","กวนอิมพันมือ: ความรัก คู่ครอง","วิหารสามอริยเจ้า หัวน้ำเงิน: อายุยืน สติปัญญา สงบสุข"],"วัดหลงหัว"],
+    ["ร้านที่อยากแวะ",["Anfu: Subdued, 13DE MARZO (คาเฟ่หมี), Wiggle Wiggle, Brandy, Tagi","Huaihai: Muva, PANE (รองเท้าจีนใส่สบาย)"],"Anfu Road"],
+    ["ทางออกสถานี",["Longhua สาย 12: ทางออก 5","Jiaotong University สาย 10/11: ทางออก 7","Xintiandi: ทางออก 6 ไปร้านเกี๊ยวน้ำ"]]],
+  ev:[["10:00–10:30","เดินทาง","Country Inn → Longhua","สาย 12 จาก Hanzhong Road ไม่ต้องต่อ ออกทางออก 5"],
+      ["10:30–11:30","เที่ยว","วัดหลงหัว","ไหว้พระและเดินรอบเจดีย์ 3 รอบ"],
+      ["11:30–12:00","เดินทาง","Longhua → Jiaotong University","สาย 11 ออกทางออก 7"],
+      ["12:00–12:30","ถ่ายรูป","Wukang Mansion","ถ่ายจากหัวมุมถนน แล้วเดินต่อไป Anfu"],
+      ["12:30–14:00","ช้อปปิ้ง","Anfu Road และ Subdued","13DE MARZO · Wiggle Wiggle · Brandy · Tagi"],
+      ["14:00–14:30","คาเฟ่","Pushing Coffee","คาเฟ่หมา แวะพักขา"],
+      ["14:45–15:45","มื้อกลางวัน","橘生淮南面馆·川菜馆","ซอยเดียวกับ Uniqlo ถนน Middle Huaihai","https://surl.amap.com/1XcCj3Andt6"],
+      ["15:45–17:15","ช้อปปิ้ง","Huaihai Road","Muva และรองเท้า PANE"],
+      ["17:15–18:30","เดินเที่ยว","Xintiandi","เดินดูอาคารเก่าและร้านค้า"],
+      ["18:30–19:30","มื้อเย็น","Qian Li Xiang Hun Dun Wang","เกี๊ยวน้ำกุ้งหรือหมู ป้ายแดง 千里香馄饨王 ใกล้ทางออก 6"],
+      ["19:45–20:30","กลับที่พัก","กลับ Country Inn",""]]},
+ {id:"12-30",y:2026,m:12,d:30,dow:"พ.",dowL:"วันพุธ",city:"sh",title:"North Bund และ The Bund",sub:"Lai Lai · North Bund · The Bund · Dongsheng",short:"ออกเที่ยง · Lai Lai · North Bund · The Bund เปิดไฟ · Dongsheng",
+  key:["17:00","พระอาทิตย์ตก ฟ้าสีครามราว 17:00–17:30 แล้วไฟ The Bund เปิด 18:00"],hotel:"Country Inn",move:"Metro + เดิน",
+  note:"ถ้าอยากได้คิว Dongsheng เร็ว ให้แวะรับคิวก่อนไปยืนที่ The Bund · ขูดหวย Nut Fun Land และ HeyTea ไม่มีในแผนรวมใหม่ แต่ยังแวะได้ตอนเดิน Nanjing Road หลังมื้อเย็น",
+  src:[["Shanghai · เส้นทางเดิน North Bund","https://english.shanghai.gov.cn/en-CityTour/20261019/f8161698f64043c89934ead771853a5b.html"],["Amap · Dongsheng Buffet","https://ditu.amap.com/place/B0GRA53ELN"]],
+  img:"https://commons.wikimedia.org/wiki/File:View_from_Shanghai_bund_at_night.jpg",alt:"วิวตึกฝั่ง Pudong จาก The Bund ตอนกลางคืน",
+  tips:[["สั่งที่ Lai Lai",["บะหมี่มันปู","หมูทอด","เสี่ยวหลงเปา"],"Lai Lai"],
+    ["ไป North Bund",["International Cruise Terminal ทางออก 3","ขึ้นบันไดเลื่อนไปชั้น 1 ออกจากห้างแล้วเดินไปสวน","ร้าน Manner มีมุมถ่ายรูปกับหอไข่มุก",["คลิปมุมถ่ายรูป","https://vt.tiktok.com/ZSGb4GDKH/"]],"North Bund Greenland"]],
+  ev:[["12:00–12:30","เดินทาง","Country Inn → People’s Square","สาย 1 จาก Shanghai Railway Station ออกทางออก 19"],
+      ["12:30–13:30","มื้อกลางวัน","Lai Lai Xiaolong","506 Tianjin Road มื้อแรกของวัน"],
+      ["13:30–14:00","เดินทาง","ไป North Bund","DiDi หรือ Metro ลง International Cruise Terminal ทางออก 3"],
+      ["14:00–15:45","ถ่ายรูป","North Bund Greenland","ริมแม่น้ำ และพักที่คาเฟ่ Manner"],
+      ["15:45–16:30","เดินเที่ยว","เดินจาก North Bund ไปฝั่งเมือง","เดินเลียบแม่น้ำข้ามคลองซูโจว ถ้าเมื่อยใช้ DiDi"],
+      ["16:30–18:20","ไฮไลต์","The Bund ช่วงฟ้าสีครามและเปิดไฟ","ฟ้าสีครามราว 17:00–17:30 ไฟเปิด 18:00"],
+      ["18:30–20:00","มื้อเย็น","Dongsheng Buffet · Mosaic Plaza","ชั้น 5 · East Nanjing Road เผื่อเวลารับคิว","https://ditu.amap.com/place/B0GRA53ELN"],
+      ["20:00–21:15","ช้อปปิ้ง","Nanjing Road","เดินเล่น ขูดหวย หรือซื้อของฝากตามแรงที่เหลือ"],
+      ["21:15–21:45","กลับที่พัก","กลับ Country Inn","จัดกระเป๋า พรุ่งนี้ย้ายโรงแรม"]]},
+ {id:"12-31",y:2026,m:12,d:31,dow:"พฤ.",dowL:"วันพฤหัสบดี",city:"sh",title:"Lujiazui และคืนส่งท้ายปี",sub:"Disney Flagship Store · Chef Fei · Long Time Ago",short:"ย้ายไป The Eton · Disney Flagship Store · Chef Fei · Long Time Ago",
+  key:["20:00","ควรอยู่ฝั่ง Pudong แล้ว ปีที่แล้วห้ามรถเข้าเขต The Bund ตั้งแต่เวลานี้"],hotel:"The Eton",move:"DiDi ย้ายกระเป๋า + Metro สาย 14",
+  note:"The Bund ถ่ายไปแล้ววันที่ 30 คืนนี้จึงไม่ใส่ในตาราง ถ้ายังอยากไป ให้ไปตอนไฟเปิด 18:00 แล้วออกก่อน 19:30 · เช็กเวลาเปิด Disneyland ในแอปแล้วตั้งปลุก · ช่วงบ่ายว่าง ถ้าอยากเพิ่มให้ดู Shanghai Tower ชั้น 118 ซึ่งอยู่ย่านเดียวกัน",
+  src:[["Shanghai · มาตรการคืนส่งท้ายปีที่แล้ว","https://english.shanghai.gov.cn/en-LatestNews/20251229/4f9ea8a84bba4b3788bb60b982726d47.html"],["Amap · Chef Fei ที่ Super Brand Mall","https://ditu.amap.com/place/B0JKLK451D"]],
+  img:"https://hk.trip.com/moments/theme/poi-disney-store-20952161-store-993139/",alt:"ร้าน Disney Flagship Store ย่าน Lujiazui",
+  tips:[["สั่งที่ Chef Fei",["หมูผัดพริกหยวก","ไข่ตุ๋นหมูสับ","ไก่กรอบซอสเปรี้ยวหวาน","ข้าวเติมไม่อั้น คนละ 5 หยวน","ชามะนาว","มีแจกไอติมรูปพริกหยวก"],"Chef Fei"],
+    ["จองคิว Long Time Ago",["จองผ่าน Alipay",["คลิปวิธีจอง","https://vt.tiktok.com/ZSGbphbhs/"]],"Long Time"]],
+  ev:[["10:00–11:00","ย้ายโรงแรม","Country Inn → The Eton","DiDi ตรงไป 535 Pudong Avenue ฝากกระเป๋าถ้าห้องยังไม่พร้อม"],
+      ["11:15–12:45","ช้อปปิ้ง","Disney Flagship Store","สาย 14 จาก Pudong Avenue ไป Lujiazui ออกทางออก 1"],
+      ["12:45–13:15","ถ่ายรูป","มุมบันไดเลื่อน Lujiazui","ถ่ายตึกสูง 3 ตึก ไปหรือไม่ก็ได้"],
+      ["13:15–14:30","มื้อกลางวัน","Chef Fei","Super Brand Mall ชั้น 6 มื้อแรกของวัน","https://ditu.amap.com/place/B0JKLK451D"],
+      ["15:00–17:30","พัก","เช็กอิน The Eton และพัก","เก็บแรงไว้สำหรับ Disneyland"],
+      ["18:00–19:30","มื้อเย็น","Long Time Ago","เลือกสาขาฝั่ง Pudong จองคิวใน Alipay ล่วงหน้า"],
+      ["19:45–20:15","กลับที่พัก","กลับ The Eton","นอนเร็ว พรุ่งนี้ออกแต่เช้า"]]},
+ {id:"01-01",y:2027,m:1,d:1,dow:"ศ.",dowL:"วันศุกร์",city:"sh",title:"Disneyland เต็มวัน",sub:"Winter Frostival · Zootopia · TRON",short:"Shanghai Disneyland เต็มวัน · Winter Frostival",
+  key:["ก่อนเปิด 45–60 นาที","เป้าหมายถึงประตู Disneyland ออกจากโรงแรมก่อนเวลาเปิดสวนราว 90–105 นาที"],hotel:"The Eton",move:"DiDi ขาไป / Metro สาย 11",
+  note:"เครื่องเล่น 15 อย่างอาจเก็บไม่ครบในวันหยุด ให้เริ่มจากกลุ่ม “ต้องเก็บ” · 1 ม.ค. เป็นวันหยุดจีน คนแน่นมาก ซื้อตั๋วลงวันที่ไว้ล่วงหน้าและเผื่องบ Premier Access · เช็กรอบโชว์และรถไฟเที่ยวสุดท้าย ขากลับหลังโชว์ควรเผื่อเวลารอรถ 30–60 นาที",
+  src:[["Disney · ประกาศ Winter Frostival","https://shcorporate.shanghaidisneyresort.com/wp-content/uploads/2026/11/Press-Release-Shanghai-Disney-Resort-Invites-Guests-into-a-World-of-Fairytale-Enchantment-at-Disney-Winter-Frostival.pdf"]],
+  img:"https://cotripchina.com/products/shanghai-disneyland-resort-official-admission-ticket",alt:"ปราสาทใน Shanghai Disneyland",
+  tips:[["ต้องเก็บ",["Zootopia: Hot Pursuit","Pirates of the Caribbean","Seven Dwarfs Mine Train","TRON","Roaring Rapids (เปียก เตรียมเสื้อกันฝน)"],"Zootopia"],
+    ["ชิว ๆ ถ้ามีเวลา",["Soaring Over the Horizon","Jet Packs","Peter Pan’s Flight","Winnie the Pooh","Buzz Lightyear Planet Rescue","Dumbo","Hunny Pot Spin","Woody’s Roundup","Fantasia Carousel","ดูพาเหรด"],"Winter Frostival"],
+    ["จุดลง DiDi",["Shanghai Disney Resort Taxi Drop Off Station","หรือสถานี Disney Resort ทางออก 3 เดินใกล้กว่า"],"The Eton → Disney"]],
+  ev:[["เปิดสวน −90–105 นาที","เดินทาง","The Eton → Disney Resort","พกพาสปอร์ต · DiDi ราว 30–40 นาที ถ้าสวนเปิด 08:30 ให้ออกราว 07:00–07:15"],
+      ["เปิดสวน–11:30","เที่ยว","Zootopia หรือ TRON","ดูคิวในแอปแล้วเลือกเครื่องเล่นแรก"],
+      ["11:30–12:30","มื้อกลางวัน","กินที่ Disneytown หรือในสวน","ถ้าออกไป Disneytown ให้ถามเรื่องกลับเข้าสวนที่ประตูก่อน"],
+      ["12:30–16:30","เที่ยว","Winter Frostival และปราสาท","จัดเครื่องเล่นและกิจกรรมตามรอบจริงในแอป"],
+      ["16:45–18:00","มื้อเย็น","กินในสวน","เผื่อเวลาไปจุดชมโชว์"],
+      ["ช่วงค่ำ","ไฮไลต์","Ignite the New Year","ดูรอบจริงจากแอป ตั้งเป้าออกจากสวนภายใน 21:00 หากรอบโชว์ลงตัว"],
+      ["หลังชมโชว์","กลับที่พัก","กลับ The Eton","Metro สาย 11 ถ้าทันการต่อรถ หรือ DiDi จากจุดรับรถ"]]},
+ {id:"01-02",y:2027,m:1,d:2,dow:"ส.",dowL:"วันเสาร์",city:"sh",title:"พิพิธภัณฑ์วิทยาศาสตร์",sub:"Science and Technology Museum · ย้ายไปใกล้สนามบิน",short:"Science and Technology Museum · ย้ายไป Shanghai Xin Lun",heroArt:"science",
+  key:["11:00","เข้าพิพิธภัณฑ์ จองตั๋วล่วงหน้าผ่าน WeChat เพราะเป็นวันหยุดจีน"],hotel:"Shanghai Xin Lun",move:"Metro + DiDi",
+  note:"วันหยุดจีน ครอบครัวน่าจะมาเยอะ จองตั๋วใน WeChat (sstm01) ได้ล่วงหน้า 1 สัปดาห์ ใช้พาสปอร์ต · โรงฉายใช้ตั๋วแยก ให้เช็กรอบตอนจอง · กลับมารับกระเป๋าที่ The Eton ก่อนเย็น พรุ่งนี้ต้องออกจากโรงแรม 06:15",
+  src:[["Science and Technology Museum · ตั๋วและเวลาเปิด","https://en.sstm.org.cn/tickets/policy"],["SmartShanghai · พิพิธภัณฑ์เปิดใหม่","https://www.smartshanghai.com/articles/arts-and-stage/reopened-shanghai-science-and-technology-museum-and-here-s-what-you-need-to-know"]],
+  img:"",alt:"ภาพประกอบพิพิธภัณฑ์วิทยาศาสตร์และดวงดาว",
+  tips:[["ในพิพิธภัณฑ์",["ชั้น 1: ฟิสิกส์ พลังงาน ป่าฝนและสัตว์จำลอง","ชั้น 2: โลกอนาคต หุ่นยนต์ ลองเล่นได้","ชั้น 3: อวกาศ เครื่องบิน ร่างกายมนุษย์ ทดสอบสมรรถภาพ","ค่าเข้า 45 หยวน",["ลิงก์ที่บันทึกไว้","https://shorturl.asia/kkl4s4"]],"Shanghai Science"]],
+  ev:[["09:00–10:15","มื้อเช้า","กินที่ The Eton","มื้อแรกที่โรงแรมเดิม"],
+      ["10:15–10:30","เช็กเอาต์","เช็กเอาต์และฝากกระเป๋า","ฝากไว้ที่ The Eton"],
+      ["10:30–11:00","เดินทาง","The Eton → พิพิธภัณฑ์","สาย 4 จาก Pudong Avenue ต่อสาย 2 ที่ Century Avenue ลง Science and Technology Museum"],
+      ["11:00–14:00","เที่ยว","Shanghai Science and Technology Museum","เดินครบ 3 ชั้น เพิ่มโรงฉายได้ถ้ามีรอบ"],
+      ["14:15–15:15","มื้อกลางวัน","กินข้าวในเมือง","เลือกร้านใกล้พิพิธภัณฑ์หรือ Century Avenue"],
+      ["15:15–15:45","เดินทาง","กลับ The Eton รับกระเป๋า",""],
+      ["15:45–16:45","ย้ายโรงแรม","The Eton → Shanghai Xin Lun","DiDi ราว 40–50 นาที เช็กอินได้ตั้งแต่ 14:00"],
+      ["17:00–18:00","พัก","พักและจัดกระเป๋า","ถามรอบรถไปสนามบินตอนเช้า ถ้าไม่มีรอบ 06:15 ให้จอง DiDi"],
+      ["18:00–19:00","มื้อเย็น","กินใกล้โรงแรม","แล้วนอนเร็ว"]]},
+ {id:"01-03",y:2027,m:1,d:3,dow:"อา.",dowL:"วันอาทิตย์",city:"hk",title:"ฮ่องกงและนองปิง",sub:"PVG · Tung Chung · Mong Kok",short:"09:30 บินไป HKG · Tung Chung และนองปิงถ้าคิวทัน",
+  key:["14:45","เส้นตายนองปิง: ถ้าถึง Tung Chung หลังเวลานี้ ให้ตัดนองปิงแล้วเดิน Citygate หรือเข้าเมืองเลย"],hotel:"iclub Mong Kok",move:"เครื่องบิน + S1 + MTR",
+  note:"3 ม.ค. เป็นวันสุดท้ายของวันหยุดจีน คนจะเยอะ · กระเช้าเปิด 10:00–18:00 นั่งเที่ยวละราว 25 นาที กระเป๋าใหญ่ขึ้นไม่ได้ ต้องฝากก่อน · ฝากที่ Tung Chung แล้วนั่ง MTR เข้าเมืองเลย เร็วกว่าย้อนกลับสนามบินไปต่อรถ A21",
+  src:[["Ngong Ping 360 · เวลาบริการและฝากกระเป๋า","https://www.np360.com.hk/en/visitor-information/faqs"]],
+  img:"https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3265067/hong-kongs-cable-car-attraction-95-pre-pandemic-heights-lifted-strong-recovery-tourism-southeast",alt:"กระเช้า Ngong Ping 360 เหนือภูเขาลันเตา",
+  tips:[["ค่าล็อกเกอร์ Tung Chung (6 ชม. แรก)",["เล็ก ชั้น B2/B3: HK$15 ต่อ 2 ชม.","กลาง ชั้น G ใกล้ทางขึ้นกระเช้า: HK$25 ต่อ 2 ชม.","ใหญ่ ชั้น B2/B3: HK$40 ต่อ 2 ชม.","ชั่วโมงที่ 7 เป็นต้นไป: HK$20 / 30 / 60","ลิฟต์ลง B2/B3 อยู่ใกล้ร้าน FILA",["คลิปทางไปล็อกเกอร์","https://vt.tiktok.com/ZSGvtfV9K/"]],"HKG → Tung"],
+    ["ทางเลือก: ฝากที่สนามบิน",["ขาเข้า T1 ใกล้ทางออก A ชั่วโมงละ HK$14","ขากลับนั่ง S1 ลง Terminal 1 South","ต่อรถ A21 ลงป้าย Metropark Hotel Mongkok เดิน 600 ม."],"HKG → Tung"],
+    ["ร้านใน Mong Kok",["One Dim Sum","Good Hope Noodle บะหมี่เกี๊ยวกุ้ง"],"กินแถว"]],
+  ev:[["06:15–07:00","สนามบิน","Shanghai Xin Lun → PVG T2","รถรับส่งของโรงแรมหรือ DiDi ราว 18 นาที ออก 06:15–06:30 ตั้งเป้าถึง 06:45–07:00"],
+      ["09:30–12:40","เที่ยวบิน","PVG → HKG","CX365"],
+      ["12:40–13:50","สนามบิน","เข้าฮ่องกง","ผ่าน ตม. รับกระเป๋า และซื้อ Octopus"],
+      ["13:50–14:45","เดินทาง","HKG → Tung Chung และฝากกระเป๋า","ป้าย Bus Terminal เลี้ยวขวา ขึ้น S1 ลงป้ายสุดท้าย 15 นาที HK$3.7 แล้วซื้อของกินเร็ว ๆ ใน Citygate"],
+      ["14:45–17:30","เที่ยว","Ngong Ping 360 หรือ Citygate","ถ้าถึงก่อน 14:45 และคิวไม่ยาว ขึ้นกระเช้าได้ ไม่เช่นนั้นเดิน Citygate แล้วเข้าเมือง"],
+      ["17:30–19:00","เดินทาง","Tung Chung → Olympic → iclub","ขึ้น MTR Tung Chung Line แล้วเดินเข้าโรงแรม"],
+      ["19:00–21:00","มื้อเย็น","กินแถว Mong Kok","One Dim Sum หรือ Good Hope Noodle"]]},
+ {id:"01-04",y:2027,m:1,d:4,dow:"จ.",dowL:"วันจันทร์",city:"hk",title:"กลับกรุงเทพฯ",sub:"Mong Kok → HKG → BKK",short:"12:00 บินกลับจาก HKG · ถึง BKK 14:05",
+  key:["09:15","เป้าหมายถึง HKG T1 สำหรับเที่ยวบิน 12:00"],hotel:"กรุงเทพฯ",hotelLbl:"ปลายทาง",move:"MTR + Airport Express",
+  note:"เผื่อเวลาเดิน เปลี่ยนขบวน และรอ Airport Express ช่วง Tsing Yi ถึงสนามบินใช้เวลาบนรถประมาณ 14 นาที",
+  src:[["MTR · ตาราง Airport Express","https://www.mtr.com.hk/en/customer/services/timetable_index.html"]],
+  img:"https://www.hongkongnavi.com/miru/17/",alt:"สนามบินนานาชาติฮ่องกง",
+  ev:[["07:45–08:00","เช็กเอาต์","ออกจาก iclub Mong Kok","เผื่อเวลาเดินพร้อมกระเป๋า"],
+      ["08:00–09:15","เดินทาง","Olympic → Tsing Yi → HKG T1","ต่อ Airport Express ที่ Tsing Yi หรือใช้แท็กซี่ตรงถ้ากระเป๋าเยอะ"],
+      ["09:15–11:15","สนามบิน","เช็กอินและโหลดกระเป๋า","ผ่าน ตม. และไปเกต"],
+      ["12:00–14:05","เที่ยวบิน","HKG → BKK","CX653 ถึงกรุงเทพฯ เวลาไทย"]]}
+];
+const MON = {12:"ธ.ค.",1:"ม.ค."};
+const KIND = t => /ไฮไลต์/.test(t)?"star":/มื้อ/.test(t)?"meal":/^พัก$/.test(t)?"rest":/เดินทาง|เที่ยวบิน|ต่อเครื่อง|สนามบิน|ย้ายโรงแรม|กลับที่พัก|เช็กเอาต์/.test(t)?"move":"see";
+const ICON = {star:"i-star",meal:"i-meal",rest:"i-rest",see:"i-see",move:"i-move"};
+const icon = (id,cls="i") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const host = u => { try { return new URL(u).hostname.replace(/^www\./,""); } catch { return ""; } };
+const ymd = (y,m,d) => y*10000+m*100+d;
+const nowLocal = () => new Date();
+const todayKey = () => { const n = nowLocal(); return ymd(n.getFullYear(), n.getMonth()+1, n.getDate()); };
+DAYS.forEach((x,i)=>{ x.n=i+1; x.key8=ymd(x.y,x.m,x.d); x.label=`${x.d} ${MON[x.m]}`; x.iso=`${x.y}-${String(x.m).padStart(2,"0")}-${String(x.d).padStart(2,"0")}`; });
+const isFlight = t => /เที่ยวบิน/.test(t);
+
+
+const HOTELS = {
+ joyful:{n:"Joyful Star Hotel (Pudong Airport)",zh:"星之悦酒店(上海浦东国际机场晨阳路店)",addr:"75 Chenyang Road, Pudong",area:"ใกล้สนามบิน PVG",near:"ห่าง PVG ราว 9 กม. ขับรถราว 18 นาที",note:"รถรับจาก PVG T2 ขึ้นที่ Gate 26 ชั้น 3 ออกนาทีที่ 45 ของทุกชั่วโมง ขารับไม่ต้องจอง ขาไปสนามบินจองที่เคาน์เตอร์ · โทร 021-61516803",nights:"26 ธ.ค. (เข้าพักหลังเที่ยงคืน)",cls:"s-a",src:"https://ca.trip.com/hotels/shanghai-hotel-detail-438144/joyful-star-hotel/"},
+ countryinn:{n:"Country Inn & Suites by Radisson (Shanghai Train Station)",zh:"丽怡酒店(上海站静安店)",addr:"585 Hengfeng Road, Jing'an",area:"ใกล้สถานีรถไฟเซี่ยงไฮ้",near:"เดินไปสถานี Shanghai Railway Station (สาย 1/3/4) ราว 5 นาที · ใกล้ Hanzhong Road (สาย 1/12/13)",note:"",nights:"27–30 ธ.ค. · 4 คืน",cls:"s-b",src:"https://uk.trip.com/hotels/shanghai-hotel-detail-106553471/liyi-hotel-shanghai-railway-station"},
+ eton:{n:"The Eton Hotel Shanghai",zh:"上海裕景大饭店",addr:"535 Pudong Avenue, Pudong",area:"Pudong ใกล้ Lujiazui",near:"สถานี Pudong Avenue (สาย 4/14) ราว 170 ม. · ห่าง Lujiazui ราว 1.8 กม. · Disneyland ขับรถราว 30 นาที · PVG ราว 40 นาที",note:"",nights:"31 ธ.ค.–1 ม.ค. · 2 คืน",cls:"s-c",src:"https://www.trip.com/hotels/shanghai-hotel-detail-385105/the-eton-hotel-shanghai/"},
+ xinlun:{n:"Shanghai Xin Lun Boutique Hotel (Pudong Airport)",zh:"上海芯伦精选酒店(浦东国际机场店)",addr:"No. 1, Lane 396 Shizhen Road, Pudong",area:"ใกล้สนามบิน PVG",near:"ห่าง PVG ราว 9 กม. ขับรถราว 18 นาที",note:"รถรับส่งสนามบินฟรีราวทุกชั่วโมง ติดต่อโรงแรมผ่าน WeChat · อาคารนี้มี 2 โรงแรม ดูป้ายให้ดี",nights:"2 ม.ค.",cls:"s-d",src:"https://www.trip.com/hotels/shanghai-hotel-detail-112874893/shang-hai-xin-lun-jing-xuan-jiu-dian/"},
+ iclub:{n:"iclub Mong Kok Hotel",zh:"",addr:"2 Anchor Street, Mong Kok (Tai Kok Tsui)",area:"Mong Kok ฮ่องกง",near:"เดินไป MTR Mong Kok ราว 7 นาที · Olympic ราว 9 นาที",note:"",nights:"3 ม.ค.",cls:"s-e",src:"https://www.hotels.com/ho1092715520/iclub-mong-kok-hotel-kowloon-hong-kong-sar"}
+};
+/* Chinese name to show a driver: hotels carry it, other places take it from their Amap search */
+const zhOf = id => HOTELS[id]?.zh || PBY[id]?.zh || (m=>m?decodeURIComponent(m[1]):"")((PBY[id]?.u||"").match(/uri\.amap\.com\/search\?keyword=([^&]+)/));
+const drvBtn = (id,name,cls="mbtn") => zhOf(id) ? `<button type="button" class="${cls}" data-drv="${id}" aria-label="โชว์คนขับ: ${esc(name)}">${icon("i-car")}โชว์คนขับ</button>` : "";
+const HOTEL_KEY = {"Joyful Star":"joyful","Country Inn":"countryinn","The Eton":"eton","Shanghai Xin Lun":"xinlun","iclub Mong Kok":"iclub"};
+const stickH = () => (document.getElementById("railbar")?.offsetHeight || 80) + 16;
+/* ---------- language ----------
+   The page is written in Thai. English comes from src/en.js: a map from each Thai text to English.
+   tr() looks up the whole text first, then the patterns below, then each part between " · ". */
+const EN = window.TRIP_EN || {}, THAI = /[\u0E00-\u0E7F]/;
+const mon = t => t.replace(/ธ\.ค\./g,"Dec").replace(/ม\.ค\./g,"Jan");
+const RULES = [
+  [/^← (.+)$/, m=>"← "+trc(m[1])], [/^(.+) →$/, m=>trc(m[1])+" →"], [/^(.+) ·$/, m=>trc(m[1])+" ·"],
+  [/^วันที่ (\d+)\/(\d+)$/, m=>`Day ${m[1]}/${m[2]}`], [/^วันที่ (\d+)$/, m=>"Day "+m[1]],
+  [/^(\d+) จุด$/, m=>m[1]+(m[1]==="1"?" stop":" stops")], [/^(\d+) คืน$/, m=>m[1]+(m[1]==="1"?" night":" nights")],
+  [/^(วัน[^ ]+) (\d.*)$/, m=>trc(m[1])+" "+mon(m[2])],
+  [/^ลำดับวันที่ (.+)$/, m=>"Route for "+mon(m[1])], [/^อยู่ในแผนที่(.+)$/, m=>`on the “${trc(m[1])}” map`],
+  [/^(.*?) ?สาย ([\d/]+)$/, m=>(m[1]?trc(m[1])+" ":"")+"Line "+m[2]], [/^([\d.]+) กม\.$/, m=>m[1]+" km"], [/^(?:ที่พัก)?คืน (\d.*)$/, m=>"Night of "+mon(m[1])],
+  [/^ถัดไป (\d.*)$/, m=>"Next "+m[1]],
+  [/^อีก (?:(\d+) ชม\.)? ?(?:(\d+) นาที)?$/, m=>"in "+[m[1]&&m[1]+" h",m[2]&&m[2]+" min"].filter(Boolean).join(" ")],
+  [/^ดูรูปจริงของ (.+)$/, m=>"See real photos of "+trc(m[1])], [/^เปิดแผนที่ (.+) ใน Amap$/, m=>`Open ${trc(m[1])} in Amap`],
+  [/^ภาพประกอบ (.+)$/, m=>"Drawing of "+trc(m[1])], [/^ธีม: (.+)$/, m=>"Theme: "+trc(m[1])], [/^โชว์คนขับ: (.+)$/, m=>"Show driver: "+trc(m[1])]
+];
+function trc(c){
+  if (!THAI.test(c)) return c;
+  if (EN[c]) return EN[c];
+  const d = mon(c); if (!THAI.test(d)) return d;
+  for (const [re,f] of RULES){ const m = c.match(re); if (m) return f(m); }
+  if (c.includes(" · ")) return c.split(" · ").map(trc).join(" · ");
+  (window.TRIP_MISSING ||= new Set()).add(c);  // test.mjs fails if anything lands here
+  return c;
+}
+let lang = "th";
+try { const q = new URLSearchParams(location.search).get("lang"), v = q || localStorage.getItem("trip-lang"); if (v==="en") lang = "en"; } catch {}
+const tr = t => lang==="en" ? t.replace(/\S[\s\S]*\S|\S/, c=>trc(c.replace(/\s+/g," "))) : t;
+const ORIG = new WeakMap(), ATTRS = ["aria-label","alt"];
+function i18n(root = document.body){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? 2 : 1);
+  for (let n; n = w.nextNode();){
+    const o = ORIG.get(n), th = o && o.out===n.data ? o.th : n.data; if (!THAI.test(th) || n.parentNode.id==="langbtn") continue;
+    const out = tr(th); ORIG.set(n,{th,out}); if (n.data!==out) n.data = out;
+  }
+  root.querySelectorAll("[aria-label],[alt]").forEach(e=>{
+    const o = ORIG.get(e) || {}; ORIG.set(e,o);
+    if (e.id!=="langbtn") ATTRS.forEach(a=>{ const v = e.getAttribute(a); if (v===null) return;
+      const th = o[a] && o[a].out===v ? o[a].th : v; if (!THAI.test(th)) return;
+      const out = tr(th); o[a] = {th,out}; if (v!==out) e.setAttribute(a,out); });
+  });
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  const b = document.getElementById("langbtn");
+  b.textContent = lang==="en" ? "ไทย" : "EN"; b.lang = lang==="en" ? "th" : "en";
+  b.setAttribute("aria-label", lang==="en" ? "เปลี่ยนเป็นภาษาไทย" : "Switch to English");
+}
+document.getElementById("langbtn").addEventListener("click", ()=>{
+  lang = lang==="en" ? "th" : "en";
+  try { localStorage.setItem("trip-lang", lang); } catch {}
+  applyLang(); i18n(); setTitle();
+});
+
+/* ---------- theme ---------- */
+const THEMES = [["auto","อัตโนมัติ","i-auto"],["light","สว่าง","i-sun"],["dark","มืด","i-moon"]];
+let theme = "auto";
+try { const t = localStorage.getItem("trip-theme"); if (t==="light"||t==="dark") theme = t; } catch {}
+function applyTheme(){
+  const root = document.documentElement;
+  if (theme==="auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", theme);
+  const [,label,ic] = THEMES.find(t=>t[0]===theme), btn = document.getElementById("themebtn");
+  btn.querySelector("use").setAttribute("href","#"+ic);
+  btn.querySelector("span").textContent = label;
+  btn.setAttribute("aria-label", "ธีม: "+label+" · กดเพื่อเปลี่ยน");
+  const dark = theme==="dark" || (theme==="auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+  i18n(btn.parentNode);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0d1b2c" : "#ffffff");
+}
+document.getElementById("themebtn").addEventListener("click", ()=>{
+  theme = THEMES[(THEMES.findIndex(t=>t[0]===theme)+1)%THEMES.length][0];
+  try { theme==="auto" ? localStorage.removeItem("trip-theme") : localStorage.setItem("trip-theme", theme); } catch {}
+  applyTheme();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", ()=>{ if (theme==="auto") applyTheme(); });
+applyTheme();
+
+/* ---------- rail ---------- */
+const rail = document.getElementById("rail");
+rail.innerHTML = `<a class="tab ov" href="#overview">${icon("i-grid")}<span>ภาพรวม</span></a><a class="tab ov" href="#map">${icon("i-pin")}<span>แผนที่</span></a>` +
+  DAYS.map(x=>`<a class="tab" href="#day-${x.id}" style="--c:${C[x.city]}" aria-label="${x.dowL} ${x.label} ${x.y} · ${esc(x.title)}"><span class="d">${x.d}</span><span class="m">${MON[x.m]} · ${x.dow}</span></a>`).join("");
+
+/* ---------- views ---------- */
+function photo(x, file, eager){
+  const credit = x.img ? `<figcaption>ภาพ: <a href="${esc(x.img)}" target="_blank" rel="noreferrer">${esc(host(x.img))}</a></figcaption>` : "";
+  return `<figure class="photo"><img class="bgi" src="img/${file}.webp" alt="" aria-hidden="true" ${eager?"":'loading="lazy"'}><img class="fg${x.poster?" contain":""}" src="img/${file}.webp" alt="${esc(x.alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">${credit}</figure>`;
+}
+
+function overviewView(){
+  const tk = todayKey(), first = DAYS[0].key8, last = DAYS[DAYS.length-1].key8;
+  const t0 = new Date(2026,11,26), n = nowLocal(), today0 = new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  const diff = Math.round((t0 - today0)/86400000);
+  let count;
+  if (tk < first) count = `<b>${diff}</b><span>วันก่อนออกเดินทาง · บิน 13:55 จากสุวรรณภูมิ</span>`;
+  else if (tk <= last) { const cur = DAYS.find(x=>x.key8===tk); count = `<b>วันที่ ${cur.n}</b><span>จาก 10 วัน · <a href="#day-${cur.id}">เปิดแผนวันนี้ →</a></span>`; }
+  else count = `<b>จบทริป</b><span>หวังว่าจะสนุกนะ</span>`;
+  const stops = [["BKK","กรุงเทพฯ","tr"],["CAN","กวางโจว","tr"],["PVG","เซี่ยงไฮ้","sh"],["HKG","ฮ่องกง","hk"],["BKK","กลับบ้าน","tr"]];
+  const route = stops.map((s,i)=>`${i?`<span class="seg" style="--c:${C[stops[i][2]==="tr"&&i===4?"hk":s[2]]}" aria-hidden="true"></span>`:""}<span class="st" style="--c:${C[s[2]]}"><i aria-hidden="true"></i><b>${s[0]}</b><small>${s[1]}</small></span>`).join("");
+  const stays = [["Joyful Star","26 ธ.ค.","เข้าพักหลังเที่ยงคืน","s-a",1],["Country Inn","27–30 ธ.ค.","4 คืน · เซี่ยงไฮ้","s-b",4],["The Eton","31 ธ.ค.–1 ม.ค.","2 คืน · Pudong","s-c",2],["Shanghai Xin Lun","2 ม.ค.","ใกล้ PVG","s-d",1],["iclub Mong Kok","3 ม.ค.","ฮ่องกง","s-e",1]];
+  const nightDates = ["26","27","28","29","30","31","1","2","3"];
+  return `<section data-view="overview" aria-labelledby="ov-title">
+  <div class="wrap ov-head">
+    <div>
+      <span class="kicker">${icon("i-plane")}10 วัน · 9 คืน · 2 เมือง</span>
+      <h1 id="ov-title" tabindex="-1">เซี่ยงไฮ้ <em>&amp;</em> ฮ่องกง</h1>
+      <p class="lead">เที่ยวเซี่ยงไฮ้ 27 ธ.ค.–2 ม.ค. ทีละโซน ฉลองปีใหม่ที่ Disneyland แล้วแวะฮ่องกง 1 คืนก่อนกลับ</p>
+      <div class="count" aria-live="polite">${count}</div>
+      <div class="route" aria-label="เส้นทางบิน BKK ไป CAN ไป PVG ไป HKG แล้วกลับ BKK">${route}</div>
+    </div>
+    ${photo({img:"https://commons.wikimedia.org/wiki/File:View_from_Shanghai_bund_at_night.jpg",alt:"วิวหอไข่มุกและตึกฝั่ง Pudong จาก The Bund ตอนกลางคืน"},"overview",true)}
+  </div>
+
+  <div class="wrap sec" id="overview-stays">
+    <div class="sec-h"><h2>ที่พักแต่ละคืน</h2><p>9 คืน · ย้ายโรงแรม 4 ครั้ง</p></div>
+    <div class="nights">
+      ${nightDates.map((d,i)=>`<div class="dl" style="grid-row:1;grid-column:${i+1}">${d}</div>`).join("")}
+      ${(()=>{let c=1;return stays.map(s=>{const h=`<div class="stay ${s[3]}" style="grid-row:2;grid-column:${c} / span ${s[4]}"><b>${s[0]}</b><span>${s[1]} · ${s[2]}</span></div>`;c+=s[4];return h;}).join("")})()}
+    </div>
+  </div>
+
+  <div class="wrap sec ov-grid">
+    <div>
+      <div class="sec-h"><h2>เส้นทาง 10 วัน</h2></div>
+      <div class="legend"><span style="--c:${C.tr}"><i></i>วันเดินทาง</span><span style="--c:${C.sh}"><i></i>เซี่ยงไฮ้</span><span style="--c:${C.hk}"><i></i>ฮ่องกง</span></div>
+      <ol class="line">
+        ${DAYS.map(x=>`<li class="${x.key8===tk?"is-today":""}" style="--c:${C[x.city]}"><a href="#day-${x.id}">
+          <span class="dt"><b>${x.d}</b><span>${MON[x.m]} · ${x.dow}</span></span>
+          <span class="dot" aria-hidden="true"><i></i></span>
+          <span class="tx"><b>${esc(x.title)}</b><span>${esc(x.short)}</span></span>
+          <span class="go" aria-hidden="true">${icon("i-chev")}</span></a></li>`).join("")}
+      </ol>
+    </div>
+    <aside>
+      <div class="card" id="overview-times">
+        <h3>${icon("i-clock")}เวลาที่ห้ามพลาด</h3>
+        <a class="kt" href="#day-12-27"><b>22:00</b><strong>27 ธ.ค. · ตลาด Rockbund ปิด</strong><span>คืนสุดท้ายของงาน</span></a>
+        <a class="kt" href="#day-12-28"><b>17:00</b><strong>28 ธ.ค. · วัดจิ้งอันปิด</strong><span>ควรถึงก่อน 15:30</span></a>
+        <a class="kt" href="#day-01-01"><b>−45 นาที</b><strong>1 ม.ค. · ถึงประตู Disneyland</strong><span>ก่อนสวนเปิด 45–60 นาที · ออกจากโรงแรมก่อนเปิด 90–105 นาที</span></a>
+        <a class="kt" href="#day-01-03"><b>06:45</b><strong>3 ม.ค. · ถึง PVG T2</strong><span>เป้าหมาย 06:45–07:00</span></a>
+        <a class="kt" href="#day-01-03"><b>14:45</b><strong>3 ม.ค. · เส้นตายนองปิง</strong><span>ถึง Tung Chung หลังเวลานี้ให้ตัดนองปิง</span></a>
+        <a class="kt" href="#day-01-04"><b>09:15</b><strong>4 ม.ค. · ถึง HKG T1</strong><span>สำหรับเที่ยวบิน 12:00</span></a>
+      </div>
+      <div class="warn" style="margin-top:16px"><h3>${icon("i-alert")}1–3 ม.ค. วันหยุดยาวจีน</h3><p>Disneyland พิพิธภัณฑ์ สนามบิน PVG และฮ่องกงจะคนแน่นกว่าปกติ ซื้อตั๋วล่วงหน้าและเผื่อเวลาคิว</p></div>
+      <div class="card" style="margin-top:16px">
+        <h3>${icon("i-plane")}เที่ยวบิน</h3>
+        <div class="fl"><code>CZ8100</code><div><strong>BKK 13:55 → CAN 18:00</strong><span>26 ธ.ค. · ออกเวลาไทย ถึงเวลาจีน</span></div></div>
+        <div class="fl"><code>CZ3586</code><div><strong>CAN 22:00 → PVG T2 00:25</strong><span>26 ธ.ค. · ถึงหลังเที่ยงคืน</span></div></div>
+        <div class="fl"><code>CX365</code><div><strong>PVG 09:30 → HKG 12:40</strong><span>3 ม.ค.</span></div></div>
+        <div class="fl"><code>CX653</code><div><strong>HKG 12:00 → BKK 14:05</strong><span>4 ม.ค. · ถึงเวลาไทย</span></div></div>
+      </div>
+    </aside>
+  </div>
+  <div class="wrap sec">
+    <div class="sec-h"><h2>รายละเอียดที่พัก</h2></div>
+    <div class="hgrid">${Object.entries(HOTELS).map(([k,h])=>`<article class="hcard ${h.cls}">
+      <span class="hn">${esc(h.nights)}</span>
+      <h3>${esc(h.n)}</h3>${h.zh?`<p class="zh">${esc(h.zh)}</p>`:""}
+      <p>${icon("i-pin")}<span>${esc(h.addr)}</span></p>
+      <p>${icon("i-move")}<span>${esc(h.near)}</span></p>
+      ${h.note?`<p class="hnote">${icon("i-alert")}<span>${esc(h.note)}</span></p>`:""}
+      <div class="hlinks">${drvBtn(k,h.n)}<a class="mbtn" href="#map" data-mapsel="${k}">${icon("i-pin")}ดูบนแผนที่</a><a class="mbtn" href="${esc(h.src)}" target="_blank" rel="noopener noreferrer">${icon("i-ext")}ข้อมูลโรงแรม</a></div>
+    </article>`).join("")}</div>
+  </div>
+</section>`;
+}
+
+/* a tip is [title, [line | [link text, url], ...], part of the event title it belongs to]; without the third it goes in the side column */
+const tipBox = ([t,li],side) => `<details class="${side?"card tip":"etip"}"${side?" open":""}><summary>${esc(t)}</summary><ul>${li.map(v=>Array.isArray(v)?`<li><a href="${esc(v[1])}" target="_blank" rel="noopener noreferrer">${esc(v[0])}</a></li>`:`<li>${esc(v)}</li>`).join("")}</ul></details>`;
+function dayView(x, i){
+  const prev = DAYS[i-1], next = DAYS[i+1];
+  const used = new Set(), tipsOf = e => { const m = (x.tips||[]).filter(t=>t[2] && !used.has(t) && e[2].includes(t[2])); m.forEach(t=>used.add(t)); return m.length ? `<div class="etips">${m.map(t=>tipBox(t)).join("")}</div>` : ""; };
+  const evs = x.ev.map((e,ei)=>{
+    const k = KIND(e[1]), ic = isFlight(e[1])?"i-plane":ICON[k], ak = artKey(e);
+    const time = esc(e[0]).replace(/ \+1$/,' <small>+1</small>');
+    const photo = ak && ak!=="plane" && !GENERIC.test(e[2]) ? `<a class="map" href="${photoQ(e[2],x.city)}" target="_blank" rel="noopener noreferrer" aria-label="ดูรูปจริงของ ${esc(e[2])}">${icon("i-see")}ดูรูปจริง</a>` : "";
+    const links = (e[4]?`<a class="map" href="${esc(e[4])}" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ ${esc(e[2])} ใน Amap">${icon("i-pin")}เปิดแผนที่</a>`:"") + photo;
+    return `<li class="ev k-${k}" id="ev-${x.id}-${ei}" data-t="${esc(e[0])}"><div class="t">${time}</div><div class="r"><span class="ic">${icon(ic)}</span></div><div class="b${ak?" has-art":""}"><div class="bt"><span class="tag">${esc(e[1])}</span><h4>${esc(e[2])}</h4>${e[3]?`<p>${esc(e[3])}</p>`:""}${links?`<div class="links">${links}</div>`:""}</div>${ak?`<div class="ea">${artSvg(ak,e[2])}</div>`:""}${tipsOf(e,ei)}</div></li>`;
+  }).join("");
+  const strip = x.ev.map((e,ei)=>[e,ei,artKey(e)]).filter(([e,,ak])=>ak && ak!=="plane" && !GENERIC.test(e[2]));
+  return `<section data-view="day-${x.id}" aria-labelledby="t-${x.id}" style="--c:${C[x.city]};--kc:${x.city==="hk"?"var(--blue)":"var(--red)"}">
+  <div class="wrap dh">
+    <div>
+      <div class="eyebrow"><span class="no">วันที่ ${x.n}/10</span><time datetime="${x.iso}">${x.dowL} ${x.label} ${x.y}</time><a class="maplink" href="#map" data-mapday="${x.id}">${icon("i-pin")}ดูบนแผนที่</a></div>
+      <h2 id="t-${x.id}" tabindex="-1">${esc(x.title)}</h2>
+      <p class="sub">${esc(x.sub)}</p>
+      <div class="nu" hidden></div>
+      <div class="brief">
+        <div class="key"><small>เวลาที่ควรจำ</small><b>${esc(x.key[0])}</b><p>${esc(x.key[1])}</p></div>
+        <div class="chip">${icon("i-bed")}<div><small>${x.hotelLbl||"คืนนี้นอนที่"}</small><b>${esc(x.hotel)}</b>${HOTEL_KEY[x.hotel]?`<span class="hsub">${esc(HOTELS[HOTEL_KEY[x.hotel]].area)} · <a href="#map" data-mapsel="${HOTEL_KEY[x.hotel]}">ดูบนแผนที่</a></span>${drvBtn(HOTEL_KEY[x.hotel],x.hotel,"mbtn sm")}`:""}</div></div>
+        <div class="chip">${icon("i-move")}<div><small>เดินทางหลัก</small><b>${esc(x.move)}</b></div></div>
+      </div>
+    </div>
+    ${x.heroArt ? `<figure class="photo artfig">${artSvg(x.heroArt,x.alt).replace("<svg ",'<svg preserveAspectRatio="xMidYMid slice" ')}<figcaption>ภาพประกอบ</figcaption></figure>` : photo(x,"day-"+(x.pic||x.id),true)}
+  </div>
+  ${strip.length>1?`<div class="wrap"><div class="strip-h"><h3>วันนี้ไปไหนบ้าง</h3><span>${strip.length} จุด · แตะเพื่อดูในตาราง</span></div>
+    <div class="strip">${strip.map(([e,ei,ak])=>`<button type="button" class="scard" data-ev="ev-${x.id}-${ei}">${artSvg(ak,e[2])}<span class="st-t">${esc(e[0])}</span><b>${esc(e[2])}</b></button>`).join("")}</div></div>`:""}
+  <div class="wrap dgrid">
+    <div>
+      <h3 class="lbl">ตารางวันนี้</h3>
+      <ol class="tl">${evs}</ol>
+    </div>
+    <aside class="side">
+      <div class="warn"><h3>${icon("i-alert")}จุดที่ต้องเผื่อเวลา</h3><p>${esc(x.note)}</p></div>
+      ${(x.tips||[]).filter(t=>!t[2]).map(t=>tipBox(t,true)).join("")}
+      <div class="card src"><h3>${icon("i-link")}ข้อมูลอ้างอิง</h3>${x.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noreferrer"><span>${esc(s[0])}</span>${icon("i-ext")}</a>`).join("")}</div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <nav class="pager" aria-label="วันก่อนหน้าและวันถัดไป">
+      ${prev?`<a href="#day-${prev.id}" rel="prev"><small>← ${prev.label}</small><b>${esc(prev.title)}</b></a>`:`<a href="#overview"><small>← ภาพรวม</small><b>ภาพรวมทริป</b></a>`}
+      ${next?`<a class="nx" href="#day-${next.id}" rel="next"><small>${next.label} →</small><b>${esc(next.title)}</b></a>`:`<a class="nx" href="#overview"><small>ภาพรวม →</small><b>กลับสู่ภาพรวม</b></a>`}
+    </nav>
+    <p class="swipe-hint">ปัดซ้าย–ขวาเพื่อเปลี่ยนวัน</p>
+  </div>
+</section>`;
+}
+
+/* ---------- illustrations (drawn in-page; 160x120) ---------- */
+const R = (x,y,w,h,f,ex="") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${ex}/>`;
+const Ci = (x,y,r,f,ex="") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${ex}/>`;
+const El = (x,y,rx,ry,f,ex="") => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${ex}/>`;
+const Pa = (d,f,ex="") => `<path d="${d}" fill="${f}" ${ex}/>`;
+const range = (a,b,s=1) => { const o=[]; for (let v=a; s>0?v<=b:v>=b; v+=s) o.push(v); return o; };
+const burst = (cx,cy,r,c) => range(0,330,30).map(a=>{const t=a*Math.PI/180;return `<line x1="${cx+Math.cos(t)*r*.3}" y1="${cy+Math.sin(t)*r*.3}" x2="${cx+Math.cos(t)*r}" y2="${cy+Math.sin(t)*r}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`;}).join("")+Ci(cx,cy,2.5,c);
+const bowl = (bg,broth,top) => R(0,0,160,120,bg)+Pa("M26 60 H134 Q130 106 80 108 Q30 106 26 60Z","#fff",'stroke="#e3d6c2" stroke-width="2"')+El(80,60,54,11,broth)+top+'<path d="M96 22 L150 58 M104 18 L156 52" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/>';
+const noodleLines = c => `<path d="M40 60 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 M46 64 q8 -5 16 0 t16 0 t16 0 t16 0" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+const ART = {
+ bund: () => R(0,0,160,120,"#13284a")+Ci(134,18,7,"#fbf3e4")+
+   `<g fill="#1f3c66">${R(0,62,18,30,"")}${R(16,52,14,40,"")}${R(72,58,14,34,"")}${R(108,46,16,46,"")}${R(124,60,20,32,"")}${R(142,52,18,40,"")}</g>`+
+   Pa("M88 92 L91 30 Q96 18 101 24 L104 92Z","#2c5285")+
+   '<path d="M60 6 V92 M52 92 L58 70 M68 92 L62 70" stroke="#e6d3f5" stroke-width="2.5" fill="none"/>'+Ci(60,62,9,"#d46aa8")+Ci(60,38,6,"#d46aa8")+Ci(60,24,2.5,"#f2b134")+
+   `<g fill="#f2b134">${[[4,68],[10,76],[20,58],[24,70],[76,64],[80,76],[112,54],[118,66],[128,68],[146,60],[152,74],[94,40],[97,56],[94,72]].map(([x,y])=>R(x,y,2,2,"")).join("")}</g>`+
+   R(0,92,160,28,"#0b1a30")+'<g stroke="#f2b134" stroke-width="2" opacity=".5"><path d="M48 98h22M54 104h10M88 100h16M112 106h18M8 102h14"/></g><path d="M55 110h10" stroke="#d46aa8" stroke-width="2" opacity=".7"/>',
+ rockbund: () => R(0,0,160,120,"#2a1f3d")+R(12,24,136,72,"#e9dcc3")+R(12,24,136,6,"#cdbb9a")+
+   range(22,130,22).map(x=>Pa(`M${x} 66 v-18 a7 7 0 0 1 14 0 v18z`,"#f7c76a")).join("")+
+   '<path d="M0 36 Q40 54 80 38 T160 38" stroke="#5b5070" stroke-width="1.5" fill="none"/>'+range(8,152,12).map((x,i)=>Ci(x,36+Math.sin(x/25)*7+ (x<80?8:2),2.2,i%2?"#f2b134":"#ff6f6f")).join("")+
+   range(14,110,32).map(x=>Pa(`M${x} 84 h28 l-4 -8 h-20z`,"#c8102e")+R(x+2,84,24,16,"#fbf3e4")+R(x+8,78,4,6,"#fff")).join("")+
+   Pa("M122 104 L139 60 L156 104Z","#2f6b45")+Ci(139,60,3.5,"#f2b134")+range(0,4).map(i=>Ci(130+i*5,80+i*5,1.8,"#f2b134")).join("")+R(0,100,160,20,"#3a2e4f"),
+ yuyuan: () => R(0,0,160,120,"#fde7cf")+R(0,96,160,24,"#9cc3d9")+'<path d="M0 104 L30 98 L60 108 L90 98 L120 108 L160 100" stroke="#c8102e" stroke-width="3" fill="none"/>'+
+   R(38,78,84,8,"#8a5a3c")+[48,64,92,108].map(x=>R(x,58,4,22,"#c8102e")).join("")+
+   Pa("M28 60 Q80 48 132 60 L122 50 Q80 40 38 50Z","#2a2420")+R(56,38,48,14,"#c8102e")+Pa("M42 40 Q80 28 118 40 L108 31 Q80 22 52 31Z","#2a2420")+R(78,14,4,12,"#f2b134")+
+   '<path d="M38 50 V62 M122 50 V62" stroke="#2a2420" stroke-width="1"/>'+El(38,68,6,7,"#c8102e")+El(122,68,6,7,"#c8102e")+R(35,60,6,2,"#f2b134")+R(119,60,6,2,"#f2b134"),
+ nanjing: () => R(0,0,160,120,"#1b1530")+Pa("M0 0 L68 44 L68 120 L0 120Z","#2a2346")+Pa("M160 0 L92 44 L92 120 L160 120Z","#2a2346")+Pa("M56 120 L76 48 L84 48 L104 120Z","#3a3157")+
+   R(16,26,10,42,"#c8102e")+R(38,42,8,30,"#f2b134")+R(132,24,10,44,"#3fc1c9")+R(112,40,8,30,"#ff6fa8")+R(52,52,6,18,"#3fc1c9")+R(100,52,6,18,"#f2b134")+
+   [[66,108,"#fff"],[74,100,"#f2b134"],[88,104,"#fff"],[94,112,"#ff6fa8"],[80,92,"#fff"],[70,116,"#3fc1c9"]].map(([x,y,c])=>Ci(x,y,2.6,c)).join(""),
+ wukang: () => { let w=""; range(0,5).forEach(r=>{const y=36+r*10, hw=17+r*9.2; for(let x=80-hw+5;x<80+hw-6;x+=7) w+=R(x.toFixed(1),y,3.5,5,"#f7e7c9");});
+   return R(0,0,160,120,"#f3e3c8")+R(0,100,160,20,"#d9cbb2")+Pa("M20 100 L64 28 Q80 20 96 28 L140 100Z","#c27a45")+'<path d="M64 28 Q80 20 96 28" stroke="#8a4f2a" stroke-width="3" fill="none"/>'+w+
+   range(26,128,13).map(x=>Pa(`M${x} 100 v-8 a5 5 0 0 1 10 0 v8z`,"#5c3a22")).join("")+R(4,70,4,30,"#7a5b3a")+Ci(6,62,12,"#c98b2f"); },
+ anfu: () => R(0,0,160,120,"#eaf1e4")+Pa("M48 120 L74 62 L86 62 L112 120Z","#bdb6aa")+R(0,46,48,62,"#b5651d")+[[8,56],[28,56],[8,78],[28,78]].map(([x,y])=>R(x,y,10,12,"#f3e3c8")).join("")+
+   R(112,52,48,56,"#e8d6b8")+[[120,62],[140,62],[120,82],[140,82]].map(([x,y])=>R(x,y,10,12,"#7aa7c7")).join("")+
+   R(40,66,5,40,"#7a5b3a")+Ci(42,58,16,"#d9a441")+Ci(30,64,10,"#c98b2f")+R(116,70,5,36,"#7a5b3a")+Ci(118,62,15,"#d9a441")+Ci(130,68,9,"#c98b2f")+
+   Pa("M124 100 L138 90 L152 100Z","#c8102e")+R(137,100,2,12,"#2a2420")+R(126,108,24,3,"#2a2420"),
+ boutique: () => R(0,0,160,120,"#f3eef8")+R(18,30,124,84,"#fff")+range(18,130,16).map((x,i)=>R(x,30,16,14,i%2?"#fff":"#12355b")).join("")+R(28,54,64,50,"#dbe6f3")+
+   '<path d="M34 60 H86" stroke="#2a2420" stroke-width="2"/>'+[[40,"#c8102e"],[56,"#f2b134"],[72,"#12355b"]].map(([x,c])=>Pa(`M${x} 60 l-6 6 v20 h16 v-20 l-6 -6z`,c)).join("")+
+   R(100,70,28,32,"#c8102e")+'<path d="M106 70 q8 -12 16 0" stroke="#c8102e" stroke-width="3" fill="none"/>'+R(118,80,20,24,"#f2b134"),
+ coffee: () => R(0,0,160,120,"#f6ece2")+El(62,98,42,8,"#fff",'stroke="#d9c7b0" stroke-width="2"')+Pa("M34 58 h56 v14 a28 24 0 0 1 -56 0z","#fff",'stroke="#d9c7b0" stroke-width="2"')+
+   '<path d="M90 64 q14 0 12 12 q-2 10 -14 8" stroke="#d9c7b0" stroke-width="4" fill="none"/>'+El(62,58,28,6,"#c8915a")+Pa("M62 62 c-6 -4 -6 -8 -2 -8 c1 0 2 1 2 2 c0 -1 1 -2 2 -2 c4 0 4 4 -2 8z","#fff")+
+   Pa("M106 56 L112 34 L124 52Z","#c97d3c")+Pa("M142 56 L136 34 L124 52Z","#c97d3c")+Ci(124,70,20,"#e3a35c")+El(124,80,11,8,"#fff7ec")+Ci(117,66,2.4,"#2a2420")+Ci(131,66,2.4,"#2a2420")+El(124,75,3.5,2.6,"#2a2420")+Pa("M121 84 q3 6 6 0z","#e2626b"),
+ trees: () => { let s=R(0,0,160,120,"#dceef7")+R(0,102,160,18,"#9cc3d9");
+   range(0,4).forEach(i=>{const y=88-i*15, x=18+i*7, w=124-i*14; s+=R(x,y,w,14,"#d7d2c7")+range(x+6,x+w-6,14).map(c=>R(c,y+2,4,12,"#b9b1a1")).join("")+range(x+4,x+w-4,11).map((c,j)=>Ci(c,y-2,j%2?5:6.5,j%3?"#4f8a5b":"#6fa86a")).join("");});
+   return s; },
+ jingan: () => R(0,0,160,120,"#e8eef5")+R(4,18,22,82,"#b8c4d2")+R(122,8,26,92,"#a9b7c7")+R(100,30,18,70,"#c4ceda")+R(30,40,14,60,"#c4ceda")+
+   R(26,80,108,20,"#e9e2d6")+R(34,66,92,14,"#c8102e")+Pa("M22 68 Q80 56 138 68 L128 59 Q80 49 32 59Z","#e0a526")+R(56,50,48,10,"#c8102e")+Pa("M44 52 Q80 42 116 52 L108 44 Q80 35 52 44Z","#e0a526")+
+   R(77,20,6,20,"#e0a526")+Ci(80,18,4,"#e0a526")+R(0,100,160,20,"#d4ccbf"),
+ pagoda: () => { let s=R(0,0,160,120,"#f6ead6")+R(0,104,160,16,"#cdbb98")+Ci(28,92,16,"#6f9a5d")+Ci(134,94,14,"#6f9a5d");
+   range(0,6).forEach(i=>{const y=96-i*12, w=40-i*4; s+=R(80-w/2,y-8,w,9,"#d8b98c")+Pa(`M${80-w/2-8} ${y-8} Q80 ${y-12} ${80+w/2+8} ${y-8} L${80+w/2+4} ${y-11} Q80 ${y-15} ${80-w/2-4} ${y-11}Z`,"#3a2a22")+R(80-1.5,y-6,3,6,"#c8102e");});
+   return s+R(78.5,14,3,12,"#3a2a22")+Ci(80,13,2.5,"#e0a526"); },
+ xintiandi: () => R(0,0,160,120,"#ece5d8")+R(0,30,160,90,"#8e8780")+range(38,112,10).map(y=>`<path d="M0 ${y}H160" stroke="#7d766f" stroke-width="1"/>`).join("")+
+   R(52,44,56,76,"#d9cfbf")+Pa("M46 46 Q80 14 114 46Z","#d9cfbf")+Pa("M58 42 Q80 24 102 42Z","#c4b8a4")+R(62,58,36,62,"#1f1a17")+'<path d="M80 58 V120" stroke="#3a322c" stroke-width="2"/>'+Ci(74,88,2.5,"#e0a526")+Ci(86,88,2.5,"#e0a526")+
+   '<path d="M132 34 V44" stroke="#2a2420"/>'+El(132,52,8,9,"#c8102e")+R(16,100,20,16,"#9a5b34")+Ci(20,94,7,"#5ea35a")+Ci(30,92,8,"#4f8a5b"),
+ store: () => R(0,0,160,120,"#e6eefa")+'<path d="M138 4 V40" stroke="#b9a7d6" stroke-width="2"/>'+Ci(138,22,5,"#d9b8e8")+R(16,34,128,80,"#fff")+R(16,34,128,14,"#12355b")+range(26,136,14).map(x=>Ci(x,41,1.8,"#f2b134")).join("")+
+   R(26,56,70,48,"#dbe6f3")+Pa("M44 66 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1z","#f2b134")+Ci(76,80,10,"#f6c1d0")+Ci(68,90,7,"#c8dff5")+
+   R(100,74,26,32,"#c8102e")+'<path d="M106 74 q7 -12 14 0" stroke="#c8102e" stroke-width="3" fill="none"/>'+R(118,84,20,24,"#f2b134")+'<path d="M123 84 q5 -9 10 0" stroke="#f2b134" stroke-width="3" fill="none"/>',
+ park: () => R(0,0,160,120,"#172a52")+burst(42,34,22,"#f2b134")+burst(112,26,17,"#ff6fa8")+burst(132,62,12,"#ffffff")+burst(76,58,10,"#7fd0ff")+
+   Pa("M0 96 Q40 84 80 94 T160 88 V120H0Z","#eef4fb")+[[24,104,16],[46,98,12],[120,98,14],[142,104,12]].map(([x,y,h])=>Pa(`M${x} ${y-h*2.2} L${x+h*.8} ${y} L${x-h*.8} ${y}Z`,"#2f6b45")+Ci(x,y-h*1.3,1.6,"#f2b134")+Ci(x-3,y-h*.6,1.6,"#ff6f6f")).join("")+
+   [[10,20],[70,14],[150,40],[96,78],[30,70]].map(([x,y])=>Ci(x,y,1.5,"#fff")).join(""),
+ egg: () => R(0,0,160,120,"#dfeaf3")+[[6,52,12,18],[22,44,10,26],[38,56,14,14],[118,40,10,30],[132,50,14,20],[148,46,10,24]].map(([x,y,w,h])=>R(x,y,w,h,"#b9c8d8")).join("")+R(0,70,160,24,"#9cc3d9")+R(0,94,160,26,"#d8d2c6")+
+   El(80,70,24,31,"#cfd6de",'stroke="#9aa5b1" stroke-width="2"')+El(71,58,6,13,"#fff",'opacity=".75"')+El(84,86,14,4,"#9cc3d9",'opacity=".5"')+El(80,102,26,4,"#bdb5a6"),
+ zoo: () => R(0,0,160,120,"#f4e8c6")+Pa("M0 86 Q80 78 160 86 V120 H0Z","#c9b46a")+R(18,50,4,40,"#6b4a2b")+El(20,48,22,7,"#5f8a4a")+
+   R(70,68,80,32,"#c8102e",'rx="6"')+range(76,136,15).map(x=>R(x,74,11,10,"#dbe6f3")).join("")+Ci(86,102,6,"#2a2420")+Ci(134,102,6,"#2a2420")+
+   '<path d="M40 104 V88 M48 104 V88 M58 104 V88 M64 104 V88" stroke="#c98a35" stroke-width="3"/>'+El(52,84,16,8,"#e2a64a")+Pa("M60 82 L66 50 L72 52 L66 84Z","#e2a64a")+El(72,48,7,4,"#e2a64a")+
+   [[46,82],[54,86],[58,80],[64,66],[66,58]].map(([x,y])=>Ci(x,y,2,"#a8642a")).join("")+'<path d="M70 44 l-1 -5 M73 44 l1 -5" stroke="#a8642a" stroke-width="2"/>',
+ cablecar: () => R(0,0,160,120,"#dbeaf6")+Pa("M0 120 L50 58 L90 96 L130 48 L160 76 V120Z","#6f9a6a")+Pa("M0 120 L30 92 L70 120Z","#4f7d55")+
+   '<path d="M0 18 L160 66" stroke="#555" stroke-width="1.5"/>'+'<path d="M70 39 V50" stroke="#555" stroke-width="2"/>'+R(56,50,30,26,"#fff",'rx="4" stroke="#12355b" stroke-width="2"')+R(58,56,26,9,"#9cc3d9")+R(56,70,30,6,"#c8102e")+
+   El(130,42,5,5,"#8b7d6b")+Pa("M120 50 Q130 38 140 50 Z","#8b7d6b")+R(118,50,24,4,"#b8ad9a"),
+ plane: () => R(0,0,160,120,"#dbe9f6")+El(30,28,20,8,"#fff")+El(44,24,14,8,"#fff")+El(126,96,24,9,"#fff")+El(112,92,14,8,"#fff")+
+   Pa("M38 70 L30 48 L40 48 L54 66Z","#c8102e")+Pa("M30 72 L122 52 Q138 48 140 54 Q140 59 124 63 L34 80Z","#fff",'stroke="#9aa5b1" stroke-width="1.5"')+Pa("M80 62 L64 94 L76 94 L102 58Z","#e6ecf2",'stroke="#9aa5b1" stroke-width="1.5"')+
+   range(60,116,9).map(x=>Ci(x,60-(x-60)*.2,1.6,"#7aa7c7")).join(""),
+ airport: () => R(0,0,160,120,"#eef3f8")+Pa("M10 70 Q50 48 80 62 T150 58 V100 H10Z","#cfd9e4")+range(18,146,10).map(x=>`<path d="M${x} 72 V98" stroke="#aab8c7" stroke-width="1.5"/>`).join("")+
+   R(128,26,8,36,"#9aa5b1")+R(122,20,20,10,"#12355b")+R(0,100,160,20,"#b9c3cd")+R(30,82,22,28,"#c8102e",'rx="3"')+'<path d="M36 82 v-6 h10 v6" stroke="#2a2420" stroke-width="2" fill="none"/>'+
+   Pa("M70 22 L100 16 Q106 15 106 18 Q106 20 100 21 L72 26Z","#9aa5b1"),
+ xlb: () => R(0,0,160,120,"#fbf0de")+El(80,84,60,26,"#c9954e")+El(80,80,54,20,"#e8c48a")+
+   [[56,78],[80,72],[104,78],[68,90],[94,90]].map(([x,y])=>El(x,y,12,9,"#fffaf0",'stroke="#e3d4b8" stroke-width="1.5"')+`<path d="M${x-4} ${y-5} q4 -5 8 0" stroke="#e3d4b8" stroke-width="1.5" fill="none"/>`).join("")+
+   '<path d="M110 16 L150 60 M118 12 L156 54" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/>'+El(138,104,14,6,"#5a3a22")+El(30,26,12,5,"#5a3a22")+R(26,22,8,2,"#e0a526"),
+ noodles_red: () => bowl("#fde9e4","#d2452c",noodleLines("#f3d38b")+[[56,58],[70,62],[96,57],[108,62],[84,56]].map(([x,y])=>Ci(x,y,2.6,"#8e1b10")).join("")+El(66,56,7,3,"#5ea35a")),
+ noodles_gold: () => bowl("#fff4dc","#f2b134",noodleLines("#fbe7b0")+El(80,57,16,6,"#f08a1c")+[[60,58],[100,60]].map(([x,y])=>El(x,y,6,3,"#e8743b")).join("")),
+ noodles_clear: () => bowl("#eef4ea","#e6c48c",noodleLines("#fff3d6")+El(66,57,10,4,"#9b5a2c")+El(96,58,9,4,"#9b5a2c")+[[56,62],[78,60],[110,60],[88,64]].map(([x,y])=>Ci(x,y,1.8,"#5ea35a")).join("")),
+ wonton: () => bowl("#f3f6f1","#f1e2b8",[[62,58],[84,56],[104,59]].map(([x,y])=>Pa(`M${x-9} ${y+2} q9 -12 18 0 q-9 6 -18 0z`,"#fffaf0",'stroke="#e3d4b8"')).join("")+'<path d="M50 62 h10 M70 63 h8 M96 63 h10" stroke="#2f4a2a" stroke-width="2.5"/>'+'<path d="M58 54 h8 M94 53 h8" stroke="#f2b134" stroke-width="2"/>'),
+ hotpot: () => R(0,0,160,120,"#fde9e2")+El(80,74,62,32,"#3a3633")+El(80,70,55,26,"#9b5a2c")+[[56,64,"#e07a7a"],[72,58,"#e07a7a"],[92,62,"#e88f8f"]].map(([x,y,c])=>El(x,y,11,6,c)+`<path d="M${x-6} ${y} q6 -3 12 0" stroke="#fff" stroke-width="1.2" fill="none"/>`).join("")+
+   R(98,74,11,9,"#fff8e8")+R(62,78,11,9,"#fff8e8")+El(110,64,7,5,"#7a5b3a")+El(48,78,8,4,"#5ea35a")+El(84,82,8,4,"#5ea35a")+El(140,106,14,7,"#fff",'stroke="#e3d6c2"')+Ci(140,105,4,"#f2b134"),
+ bbq: () => R(0,0,160,120,"#2b1d18")+Pa("M30 104 q8 -18 16 0 q6 -14 12 0 q8 -20 16 0 q6 -12 12 0 q8 -18 16 0 q6 -14 12 0 q6 -10 12 0Z","#f28c28")+Pa("M44 104 q6 -10 12 0 q8 -12 16 0 q6 -8 12 0 q8 -12 16 0Z","#f2c53a")+
+   R(20,70,120,8,"#4a4a4a")+range(26,134,12).map(x=>`<path d="M${x} 70 V78" stroke="#2b2b2b" stroke-width="2"/>`).join("")+
+   [[22,62,134,40],[28,72,140,52]].map(([x1,y1,x2,y2])=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#d9b48a" stroke-width="2"/>`+range(0,4).map(i=>{const t=.2+i*.17,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;return R((x-5).toFixed(1),(y-5).toFixed(1),10,10,i%2?"#b5502e":"#8e3a1f",'rx="2"');}).join("")).join("")+
+   '<path d="M60 30 q-6 -8 0 -16 M90 26 q-6 -8 0 -16" stroke="#fff" stroke-width="2" fill="none" opacity=".25"/>',
+ science: () => R(0,0,160,120,"#14213f")+[[14,16],[40,30],[70,12],[120,20],[148,34],[100,40],[24,50]].map(([x,y])=>Ci(x,y,1.4,"#fff")).join("")+
+   Ci(118,36,13,"#f2b134")+El(118,36,24,5,"none",'stroke="#ffd98a" stroke-width="2.5" transform="rotate(-18 118 36)"')+
+   R(0,96,160,24,"#2a3a5c")+R(18,70,124,28,"#dfe6ef")+Pa("M44 70 A36 36 0 0 1 116 70Z","#b9c8db")+Pa("M58 70 A22 22 0 0 1 102 70Z","#7aa7c7",'opacity=".6"')+
+   range(26,134,12).map(x=>R(x,78,7,16,"#7aa7c7")).join("")+R(70,84,20,14,"#12355b")+'<path d="M80 34 V18" stroke="#dfe6ef" stroke-width="2"/>'+Ci(80,16,3,"#c8102e"),
+ bunddusk: () => ART.bund().replace('R(0,0,160,120,"#13284a")','').replace('fill="#13284a"','fill="#4a6fb5"').replace('fill="#fbf3e4"','fill="#f6b67a"'),
+ dishes: () => R(0,0,160,120,"#f2e6d6")+Ci(52,54,28,"#fff",'stroke="#e3d6c2" stroke-width="2"')+El(52,54,18,14,"#d2452c")+[[46,50],[58,56],[50,60]].map(([x,y])=>Ci(x,y,3,"#f2b134")).join("")+
+   Ci(112,48,24,"#fff",'stroke="#e3d6c2" stroke-width="2"')+El(112,48,15,11,"#5ea35a")+Ci(104,90,20,"#fff",'stroke="#e3d6c2" stroke-width="2"')+El(104,90,12,9,"#9b5a2c")+R(98,86,5,5,"#fff8e8")+
+   Ci(40,96,15,"#fff",'stroke="#e3d6c2" stroke-width="2"')+Ci(40,94,10,"#fffaf0")+'<path d="M136 74 L150 116 M142 72 L156 114" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round"/>'
+};
+const ART_RULES = [[/Rockbund/,"rockbund"],[/Yu Garden|Yuyuan/,"yuyuan"],[/ฟ้าสีคราม/,"bunddusk"],[/Science/,"science"],[/รับคิว/,"bbq"],[/Nanjing Road/,"nanjing"],[/Wukang/,"wukang"],[/Subdued|Anfu/,"anfu"],[/Pushing/,"coffee"],[/^Xintiandi$/,"xintiandi"],
+ [/1000 Trees/,"trees"],[/วัดจิ้งอัน/,"jingan"],[/Muva|Qipu|Huaihai/,"boutique"],[/รถชมสัตว์|โซนเดิน/,"zoo"],[/The Bund/,"bund"],[/วัดหลงหัว/,"pagoda"],[/Disney Flagship/,"store"],[/บันไดเลื่อน/,"bund"],
+ [/Zootopia|TRON|Frostival|Ignite/,"park"],[/North Bund/,"egg"],[/Ngong Ping/,"cablecar"],[/Lai Lai/,"xlb"],[/橘生/,"noodles_red"],[/Xiasanbao/,"noodles_gold"],[/Wuxi/,"noodles_clear"],
+ [/Sukiyaki/,"hotpot"],[/Dongsheng|Long Time Ago/,"bbq"],[/Hun Dun/,"wonton"],[/./,"dishes"]];
+const GENERIC = /^(กิน|มื้อ|เข้าฮ่องกง|โซน)/;
+function artKey(e){
+  if (/เที่ยวบิน/.test(e[1])) return "plane";
+  const k = KIND(e[1]); if (k==="move"||k==="rest") return null;
+  return ART_RULES.find(([re])=>re.test(e[2]))[1];
+}
+const PLACE_ART = {bund:"bund",rockbund:"rockbund",nanjing:"nanjing",tianjin:"xlb",suki:"hotpot",dongsheng:"bbq",xiasanbao:"noodles_gold",yuyuan:"yuyuan",disneystore:"store",cheffei:"dishes",
+ longtime:"bbq",northbund:"egg",trees:"trees",jingmei:"noodles_clear",jingan:"jingan",muva:"boutique",yilouyi:"dishes",wukang:"wukang",anfu:"anfu",jusheng:"noodles_red",xintiandi:"xintiandi",
+ qlx:"wonton",pushing:"coffee",sstm:"science",qipu:"boutique",huaihai:"boutique",longhua:"pagoda",disney:"park",zoo:"zoo",pvg:"airport",hkg:"airport",tungchung:"cablecar",ngongping:"cablecar",mk:"dishes",tsingyi:"plane"};
+const artSvg = (key,label) => key ? `<svg class="art" viewBox="0 0 160 120" role="img" aria-label="ภาพประกอบ ${esc(label)}">${ART[key]()}</svg>` : "";
+const photoQ = (q,city) => `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q+(city==="hk"?" Hong Kong":" Shanghai"))}`;
+
+/* ---------- map ---------- */
+const amapQ = q => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=310000`;
+const gmapQ = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const KT = {see:"เที่ยว · ถ่ายรูป", shop:"ช้อปปิ้ง", meal:"กิน · คาเฟ่", air:"สนามบิน · เดินทาง", hotel:"ที่พัก"};
+const PLACES = [
+ {id:"bund",n:"The Bund",th:"ถ่ายตึกฝั่ง Pudong และหอไข่มุกตอนกลางคืน",k:"see",p:[31.2405,121.4905],m:"East Nanjing Road · สาย 2/10",u:amapQ("外滩")},
+ {id:"rockbund",n:"Rockbund Winter Carnival",th:"ตลาดคริสต์มาส คืนสุดท้ายของงาน ปิด 22:00",k:"see",p:[31.2442,121.4878],m:"East Nanjing Road · สาย 2/10",u:amapQ("外滩源")},
+ {id:"nanjing",n:"Nanjing Road",th:"ถนนคนเดิน · ขูดหวย · Nut Fun Land (果栗园) พุทราชีส · HeyTea",k:"shop",p:[31.2360,121.4800],m:"East Nanjing Road · สาย 2/10",u:amapQ("南京东路步行街")},
+ {id:"tianjin",zh:"天津路496号",n:"Tianjin Road · XiaoQiu & Lai Lai",th:"XiaoQiu Home Cooking (496) มื้อกลางวันวันที่ 27 · Lai Lai Xiaolong (506) มื้อแรกวันที่ 30 อยู่ติดกัน",k:"meal",p:[31.2393,121.4786],m:"East Nanjing Road · สาย 2/10",u:"https://www.amap.com/place/B0KDFX3HY8"},
+ {id:"suki",n:"New Sukiyaki",th:"Mosaic Mall ชั้น 3 ตรงข้าม Apple",k:"meal",p:[31.2380,121.4846],m:"East Nanjing Road · สาย 2/10",approx:true},
+ {id:"dongsheng",n:"Dongsheng Buffet · Mosaic Plaza",th:"ปิ้งย่างบุฟเฟต์ 353 Nanjing East Road เผื่อเวลารับคิว",k:"meal",p:[31.2388,121.4858],m:"East Nanjing Road · สาย 2/10",u:"https://ditu.amap.com/place/B0GRA53ELN"},
+ {id:"yuyuan",n:"Yu Garden & Yuyuan Old Street",th:"สวนจีนโบราณสมัยหมิง (ค่าเข้า ¥30 ปิดวันจันทร์) และถนนคนเดินเมืองเก่ารอบสวน",k:"see",p:[31.2268,121.4918],m:"Yuyuan Garden · สาย 10/14",u:amapQ("豫园商城")},
+ {id:"disneystore",n:"Disney Flagship Store",th:"ร้าน Disney ข้างหอไข่มุก ย่าน Lujiazui",k:"shop",p:[31.2382,121.5006],m:"Lujiazui · สาย 2/14",u:amapQ("上海迪士尼旗舰店")},
+ {id:"cheffei",zh:"正大广场",n:"Chef Fei",th:"Super Brand Mall (正大广场) ชั้น 6",k:"meal",p:[31.2349,121.4982],m:"Lujiazui · สาย 2/14",u:"https://ditu.amap.com/place/B0JKLK451D"},
+ {id:"sstm",n:"Shanghai Science and Technology Museum",th:"พิพิธภัณฑ์วิทยาศาสตร์ เปิดใหม่ปี 2026 · Science Theater ตั๋วแยก · ปิดวันจันทร์",k:"see",p:[31.2195,121.5435],m:"Science and Technology Museum · สาย 2",u:amapQ("上海科技馆")},
+ {id:"longtime",n:"Long Time Ago",th:"ปิ้งย่าง สาขาฝั่ง Pudong เช่น 大拇指广场店 กดคิวผ่าน QR ได้",k:"meal",p:[31.2240,121.5530],m:"เลือกสาขาฝั่ง Pudong",approx:true,u:amapQ("很久以前 大拇指广场")},
+ {id:"northbund",n:"North Bund Greenland",th:"ริมแม่น้ำ ถ่ายรูปประติมากรรมไข่สีเงิน",k:"see",p:[31.2508,121.4985],m:"International Cruise Terminal · สาย 12",u:amapQ("北外滩滨江绿地")},
+ {id:"qipu",n:"ตลาดเสื้อผ้า Qipu และ STC",th:"ตึกแดง 新七浦服装市场 ตลาดเสื้อผ้าราคาส่ง",k:"shop",p:[31.2468,121.4790],m:"Tiantong Road ทางออก 6 · สาย 10/12",approx:true,u:amapQ("新七浦服装市场")},
+ {id:"huaihai",n:"Huaihai Road",th:"ถนนช้อปปิ้ง · Muva และรองเท้า PANE (เช็กสาขาก่อนไป)",k:"shop",p:[31.2205,121.4650],m:"South Shaanxi Road / South Huangpi Road",approx:true,u:amapQ("淮海中路")},
+ {id:"trees",n:"Tian An 1000 Trees",th:"ตึกต้นไม้ริมคลองซูโจว ถ่ายจากริมคลองแล้วเดินในห้าง",k:"see",p:[31.2476,121.4492],m:"Jiangning Road · สาย 13",u:amapQ("天安千树")},
+ {id:"jingmei",n:"Jingmei Wuxi Noodles",th:"บะหมี่อู๋ซี สาขา Yanping Road",k:"meal",p:[31.2300,121.4425],m:"Jing'an Temple · สาย 2/7/14",approx:true},
+ {id:"jingan",n:"วัดจิ้งอัน",th:"วัดหลังคาทองกลางย่านห้าง",k:"see",p:[31.2234,121.4455],m:"Jing'an Temple · สาย 2/7/14",u:amapQ("静安寺")},
+ {id:"muva",n:"Muva · CP Jing'an",th:"ชั้น 1 ห้อง L125A",k:"shop",p:[31.2270,121.4487],m:"Jing'an Temple · สาย 2/7/14",approx:true,u:"https://muvamuva.com/pages/shanghai-cp-jingan-store"},
+ {id:"yilouyi",n:"Yilouyi (一楼一)",th:"มื้อเย็นย่านวัดจิ้งอัน",k:"meal",p:[31.2214,121.4491],m:"Jing'an Temple · สาย 2/7/14",approx:true,u:amapQ("一楼一 静安")},
+ {id:"wukang",n:"Wukang Mansion",th:"ตึกหัวมุมรูปเรือ เริ่มถ่ายจากหัวมุม",k:"see",p:[31.2055,121.4385],m:"Jiaotong University · สาย 10/11",u:amapQ("武康大楼")},
+ {id:"anfu",n:"Anfu Road · Subdued",th:"city walk ร้านเสื้อผ้าและคาเฟ่",k:"shop",p:[31.2133,121.4452],m:"Changshu Road (常熟路) · สาย 1/7",u:amapQ("安福路")},
+ {id:"jusheng",zh:"橘生淮南面馆·川菜馆(茂名南路店)",n:"橘生淮南面馆·川菜馆",th:"ร้านเส้นเสฉวน สาขา Maoming South Road",k:"meal",p:[31.2156,121.4600],m:"South Shaanxi Road · สาย 1/10/12",approx:true,u:"https://surl.amap.com/1XcCj3Andt6"},
+ {id:"xintiandi",n:"Xintiandi",th:"อาคารชิกูเหมินเก่า ร้านค้าและร้านอาหาร",k:"see",p:[31.2195,121.4745],m:"Xintiandi · สาย 10/13",u:amapQ("新天地")},
+ {id:"qlx",n:"Qian Li Xiang Hun Dun Wang",th:"เกี๊ยวน้ำ (千里香馄饨王) ใกล้สถานี Xintiandi",k:"meal",p:[31.2217,121.4711],m:"Xintiandi · สาย 10/13",approx:true,u:amapQ("千里香馄饨王 新天地")},
+ {id:"pushing",n:"Pushing Coffee",th:"คาเฟ่มีหมา ใกล้ Anfu Road",k:"meal",p:[31.2120,121.4420],m:"Changshu Road (常熟路) · สาย 1/7",approx:true},
+ {id:"longhua",n:"วัดหลงหัว",th:"วัดเก่าแก่พร้อมเจดีย์ ทางใต้ของเมือง",k:"see",p:[31.1770,121.4505],m:"Longhua · สาย 11/12",u:amapQ("龙华寺")},
+ {id:"joyful",n:"Joyful Star Hotel",th:"คืน 26 ธ.ค. · 75 Chenyang Road ห่าง PVG ราว 9 กม. · รถรับส่งสนามบินฟรีทุกชั่วโมง 24 ชม.",k:"hotel",p:[31.166,121.712],m:"ใกล้ PVG · รถรับส่งของโรงแรม",approx:true,u:amapQ("星之悦酒店 浦东国际机场晨阳路店")},
+ {id:"countryinn",n:"Country Inn & Suites (Shanghai Train Station)",th:"คืน 27–30 ธ.ค. · 585 Hengfeng Road, Jing'an",k:"hotel",p:[31.2462,121.4578],m:"Shanghai Railway Station สาย 1/3/4 · Hanzhong Road สาย 1/12/13",approx:true,u:amapQ("丽怡酒店 上海站静安店")},
+ {id:"eton",n:"The Eton Hotel",th:"คืน 31 ธ.ค.–1 ม.ค. · 535 Pudong Avenue ห่าง Lujiazui ราว 1.8 กม.",k:"hotel",p:[31.2410,121.5168],m:"Pudong Avenue · สาย 4/14",u:amapQ("上海裕景大饭店")},
+ {id:"xinlun",n:"Shanghai Xin Lun Boutique Hotel",th:"คืน 2 ม.ค. · No. 1, Lane 396 Shizhen Road ห่าง PVG ราว 9 กม. · รถรับส่งสนามบินฟรี",k:"hotel",p:[31.149,121.704],m:"ใกล้ PVG · รถรับส่งของโรงแรม",approx:true,u:amapQ("上海芯伦精选酒店 浦东国际机场店")},
+ {id:"disney",n:"Shanghai Disneyland",th:"Winter Frostival · Zootopia · TRON · โชว์ปีใหม่",k:"see",p:[31.1440,121.6570],m:"Disney Resort · สาย 11",u:amapQ("上海迪士尼乐园")},
+ {id:"pvg",n:"สนามบินผู่ตง PVG T2",th:"ถึง 00:25 คืน 26 ธ.ค. · บินไปฮ่องกง 09:30 วันที่ 3 ม.ค. · Joyful Star และ Xin Lun อยู่ห่างราว 9 กม.",k:"air",p:[31.1515,121.8020],m:"Pudong Airport T1&2 · สาย 2",u:amapQ("浦东国际机场T2航站楼")},
+ {id:"hkg",n:"สนามบินฮ่องกง HKG T1",th:"ถึง 12:40 วันที่ 3 · บินกลับ 12:00 วันที่ 4",k:"air",p:[22.3135,113.9145],m:"Airport Express",u:gmapQ("Hong Kong International Airport Terminal 1")},
+ {id:"tungchung",n:"Tung Chung · NP360 / Citygate",th:"สถานีกระเช้าขาขึ้น ฝากกระเป๋าได้ · ห้าง Citygate เป็นแผนสำรอง",k:"see",p:[22.2893,113.9420],m:"Tung Chung · MTR / รถ S1",u:gmapQ("Ngong Ping 360 Tung Chung Cable Car Terminal")},
+ {id:"ngongping",n:"Ngong Ping · พระใหญ่",th:"ปลายทางกระเช้า ราว 25 นาทีต่อเที่ยว",k:"see",p:[22.2540,113.9050],m:"กระเช้า Ngong Ping 360",u:gmapQ("Tian Tan Buddha")},
+ {id:"iclub",n:"iclub Mong Kok Hotel",th:"ที่พักคืน 3 ม.ค. · 2 Anchor Street · เดินไป MTR Mong Kok ราว 7 นาที หรือ Olympic ราว 9 นาที",k:"hotel",p:[22.3207,114.1650],m:"Mong Kok / Olympic",approx:true,u:gmapQ("iclub Mong Kok Hotel 2 Anchor Street")},
+ {id:"mk",n:"มื้อเย็นแถว Mong Kok",th:"เลือกร้านหน้างาน",k:"meal",p:[22.3150,114.1712],m:"Mong Kok · Tsuen Wan Line",approx:true,u:gmapQ("Mong Kok")},
+ {id:"tsingyi",n:"Tsing Yi",th:"ต่อ Airport Express ไปสนามบิน",k:"air",p:[22.3585,114.1075],m:"Tung Chung Line ↔ Airport Express",u:gmapQ("Tsing Yi Station")}
+];
+PLACES.forEach((p,i)=>p.no=i+1);
+const PBY = Object.fromEntries(PLACES.map(p=>[p.id,p]));
+const SEQ = {"12-26":["pvg","joyful"],"12-27":["joyful","countryinn","tianjin","yuyuan","suki","rockbund"],"12-28":["countryinn","qipu","trees","jingmei","jingan","muva","yilouyi"],
+ "12-29":["countryinn","longhua","wukang","anfu","pushing","jusheng","huaihai","xintiandi","qlx"],"12-30":["countryinn","tianjin","northbund","bund","dongsheng","nanjing"],"12-31":["countryinn","eton","disneystore","cheffei","longtime"],
+ "01-01":["eton","disney"],"01-02":["eton","sstm","xinlun"],"01-03":["xinlun","pvg","hkg","tungchung","ngongping","iclub","mk"],"01-04":["iclub","tsingyi","hkg"]};
+PLACES.forEach(p=>p.days=DAYS.filter(x=>SEQ[x.id].includes(p.id)));
+const PANEL_OF = {"12-26":"ov","12-27":"dt","12-28":"dt","12-29":"dt","12-30":"dt","12-31":"dt","01-01":"ov","01-02":"ov","01-03":"hk","01-04":"hk"};
+function mkPanel(b,w){const c=Math.cos((b[0]+b[1])/2*Math.PI/180),s=w/((b[3]-b[2])*c);return {b,w,c,s,h:(b[1]-b[0])*s};}
+const PANELS = {
+ dt:{...mkPanel([31.172,31.257,121.428,121.523],600),name:"ใจกลางเซี่ยงไฮ้",km:1,
+   water:[[14,[[31.257,121.5125],[31.2500,121.5085],[31.2482,121.5030],[31.2472,121.4975],[31.2445,121.4935],[31.2385,121.4926],[31.2320,121.4945],[31.2262,121.4992],[31.2180,121.5010],[31.2085,121.4975],[31.2020,121.4905],[31.1960,121.4800],[31.1895,121.4725],[31.1810,121.4675],[31.1720,121.4645]]],
+          [6,[[31.2445,121.4920],[31.2440,121.4850],[31.2434,121.4780],[31.2442,121.4720],[31.2466,121.4655],[31.2448,121.4600],[31.2472,121.4552],[31.2492,121.4500],[31.2472,121.4448],[31.2442,121.4398],[31.2452,121.4280]]]],
+   labels:[["หงโข่ว",31.2548,121.4740],["ผู่ตง · Lujiazui",31.2300,121.5075],["จิ้งอัน",31.2385,121.4400],["หวงผู่",31.2120,121.4850],["สวีฮุ่ย",31.1930,121.4420],["แม่น้ำหวงผู่",31.2040,121.5035],["คลองซูโจว",31.2508,121.4620]]},
+ ov:{...mkPanel([31.03,31.275,121.40,121.90],600),name:"เซี่ยงไฮ้ทั้งเมือง",km:5,
+   water:[[9,[[31.275,121.545],[31.262,121.530],[31.252,121.512],[31.2475,121.4975],[31.2385,121.4926],[31.2262,121.4992],[31.2085,121.4975],[31.1960,121.4800],[31.1810,121.4675],[31.150,121.4570],[31.110,121.4450],[31.070,121.4400],[31.030,121.4500]]]],
+   sea:[[31.275,121.725],[31.240,121.760],[31.200,121.800],[31.160,121.836],[31.100,121.846],[31.030,121.862],[31.030,121.90],[31.275,121.90]],
+   labels:[["ผู่ตง",31.190,121.600],["ทะเล",31.230,121.862],["ผู่ซี",31.120,121.480]]},
+ hk:{...mkPanel([22.235,22.375,113.88,114.20],600),name:"ฮ่องกง",km:5,water:[],
+   labels:[["เกาะลันเตา",22.268,113.975],["เกาลูน",22.335,114.180],["ชิงอี้",22.345,114.085],["สนามบิน",22.330,113.905]]}
+};
+const inBox = (b,p) => p[0]>=b[0]&&p[0]<=b[1]&&p[1]>=b[2]&&p[1]<=b[3];
+const inPanel = (pl,k) => inBox(PANELS[k].b,pl.p) && !(k==="ov" && inBox(PANELS.dt.b,pl.p));
+const panelOfPlace = pl => ["dt","ov","hk"].find(k=>inPanel(pl,k));
+const xy = (P,lat,lng) => [(lng-P.b[2])*P.c*P.s, (P.b[1]-lat)*P.s];
+const pct = (P,lat,lng) => { const [x,y]=xy(P,lat,lng); return [x/P.w*100, y/P.h*100]; };
+const ms = {panel:"dt", day:null, sel:null, zoom:1};
+const ZOOMS = [1,1.6,2.4];
+
+function mapView(){
+  return `<section data-view="map" aria-labelledby="map-title">
+  <div class="wrap map-head">
+    <div><h2 id="map-title" tabindex="-1">แผนที่กิจกรรม</h2><p class="sub">แต่ละที่อยู่โซนไหน และเป็นกิจกรรมอะไร · แตะหมุดเพื่อดูรายละเอียด</p></div>
+    <div class="seg" id="mpanels" role="group" aria-label="เลือกแผนที่">${["dt","ov","hk"].map(k=>`<button type="button" data-panel="${k}">${PANELS[k].name}</button>`).join("")}</div>
+  </div>
+  <div class="wrap"><div class="dayf" id="mdays" role="group" aria-label="กรองตามวัน"><button type="button" data-mday="">ทุกวัน</button>${DAYS.map(x=>`<button type="button" data-mday="${x.id}" style="--c:${C[x.city]}">${x.label}</button>`).join("")}</div></div>
+  <div class="wrap map-grid">
+    <div class="map-col">
+      <div class="mapwrap"><div class="mapbox" id="mbox"><div class="mapin" id="min"></div></div><button type="button" class="mcall" id="mcall" hidden></button></div>
+      <div class="map-tools">
+        <div class="mlegend">${["see","shop","meal","air","hotel"].map(k=>`<span><i class="pin-dot k-${k}"></i>${KT[k]}</span>`).join("")}</div>
+        <div class="zoom"><button type="button" id="zout" aria-label="ซูมออก">−</button><button type="button" id="zin" aria-label="ซูมเข้า">+</button></div>
+      </div>
+      <p class="mnote">ตำแหน่งบนแผนที่นี้เป็นแบบโดยประมาณ ไว้ดูว่าแต่ละที่อยู่โซนไหน เวลาเดินทางจริงให้กด “เปิดใน Amap” · หมุดเส้นประคือยังไม่แน่ใจตำแหน่งหรือสาขา · หมุดซ้อนกันให้กด + เพื่อซูม</p>
+    </div>
+    <aside class="map-side">
+      <div class="card mdetail" id="mdetail" aria-live="polite"></div>
+      <div class="card"><h3 id="mlist-h">สถานที่</h3><ol class="mlist" id="mlist"></ol></div>
+      <div class="card unpinned"><h3>${icon("i-bed")}ที่พัก</h3><p>หมุดสีดำคือที่พัก โรงแรมใกล้สนามบินทั้งสองแห่งและ Country Inn เป็นตำแหน่งโดยประมาณจากที่อยู่ ให้กด “เปิดใน Amap” เพื่อนำทางจริง</p></div>
+    </aside>
+  </div>
+</section>`;
+}
+
+function renderMap(){
+  const P = PANELS[ms.panel], dseq = ms.day ? SEQ[ms.day] : null;
+  const min = document.getElementById("min"), mbox = document.getElementById("mbox");
+  min.style.width = ms.zoom*100+"%";
+  mbox.style.aspectRatio = ms.zoom===1 ? "" : `${P.w} / ${P.h}`;
+  mbox.classList.toggle("z1", ms.zoom===1);
+  min.style.aspectRatio = `${P.w} / ${P.h}`;
+  /* nudge pins that would cover each other, so every number can be read and tapped */
+  const W = (mbox.clientWidth||600)*ms.zoom, gap = 27, spot = {}, here = PLACES.filter(pl=>inPanel(pl,ms.panel));
+  here.forEach(pl=>{ const [x,y]=xy(P,...pl.p); spot[pl.id]=[x/P.w*W, y/P.w*W]; });
+  for (let k=0;k<60;k++) here.forEach((a,i)=>here.slice(i+1).forEach(b=>{
+    const p=spot[a.id], q=spot[b.id], dx=q[0]-p[0]||.1, dy=q[1]-p[1], d=Math.hypot(dx,dy); if (d>=gap) return;
+    const m=(gap-d)/2/d; p[0]-=dx*m; p[1]-=dy*m; q[0]+=dx*m; q[1]+=dy*m; }));
+  const sx = id => spot[id][0]/W*P.w, sy = id => spot[id][1]/W*P.w;
+  const pts = arr => arr.map(([la,ln])=>xy(P,la,ln).map(v=>v.toFixed(1)).join(",")).join(" ");
+  let svg = `<svg viewBox="0 0 ${P.w} ${P.h.toFixed(1)}" preserveAspectRatio="none" aria-hidden="true">`;
+  if (P.sea) svg += `<polygon class="sea" points="${pts(P.sea)}"/>`;
+  P.water.forEach(([w,line])=>{ svg += `<polyline class="river" style="stroke-width:${w}" points="${pts(line)}"/>`; });
+  if (ms.panel==="ov"){ const [x0,y0]=xy(P,PANELS.dt.b[1],PANELS.dt.b[2]), [x1,y1]=xy(P,PANELS.dt.b[0],PANELS.dt.b[3]); svg += `<rect class="dtbox" x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="6"/>`; }
+  if (dseq){ const r = dseq.map(id=>PBY[id]).filter(pl=>inPanel(pl,ms.panel)); if (r.length>1) svg += `<polyline class="route" vector-effect="non-scaling-stroke" points="${r.map(pl=>sx(pl.id).toFixed(1)+","+sy(pl.id).toFixed(1)).join(" ")}"/>`; }
+  svg += `</svg>`;
+  let html = svg + P.labels.map(([t,la,ln])=>{const [x,y]=pct(P,la,ln);return `<span class="mlbl" style="left:${x}%;top:${y}%">${t}</span>`;}).join("");
+  if (ms.panel==="ov"){ const [x,y]=pct(P,PANELS.dt.b[0],PANELS.dt.b[2]); html += `<button type="button" class="dtjump" data-panel="dt" style="left:${x}%;top:${y}%">ใจกลางเมือง · ซูมดู</button>`; }
+  const kmPct = P.s/111*P.km/P.w*100;
+  html += `<div class="scale"><i style="width:${kmPct/ms.zoom*ms.zoom}%"></i><span>${P.km} กม.</span></div>`;
+  PLACES.filter(pl=>inPanel(pl,ms.panel)).forEach(pl=>{
+    const x=sx(pl.id)/P.w*100, y=sy(pl.id)/P.h*100, on = !dseq || dseq.includes(pl.id), step = dseq ? dseq.indexOf(pl.id)+1 : 0;
+    html += `<button type="button" class="pin k-${pl.k}${on?"":" dim"}${pl.approx?" approx":""}${ms.sel===pl.id?" sel":""}" data-id="${pl.id}" style="left:${x}%;top:${y}%" aria-label="${esc(pl.n)} · ${KT[pl.k]}">${step||pl.no}</button>`;
+  });
+  min.innerHTML = html;
+  min.querySelector(".scale i").style.width = (kmPct)+"%";
+
+  document.querySelectorAll("#mpanels button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.panel===ms.panel));
+  document.querySelectorAll("#mdays button").forEach(b=>b.setAttribute("aria-pressed", (b.dataset.mday||null)===ms.day));
+  document.getElementById("zout").disabled = ms.zoom===ZOOMS[0];
+  document.getElementById("zin").disabled = ms.zoom===ZOOMS[ZOOMS.length-1];
+
+  const list = dseq ? dseq.map(id=>PBY[id]) : PLACES.filter(pl=>inPanel(pl,ms.panel));
+  document.getElementById("mlist-h").textContent = dseq ? `ลำดับวันที่ ${DAYS.find(x=>x.id===ms.day).label}` : `สถานที่ในแผนที่นี้ · ${list.length} จุด`;
+  document.getElementById("mlist").innerHTML = list.map((pl,i)=>{
+    const here = inPanel(pl,ms.panel);
+    return `<li><button type="button" class="mitem${ms.sel===pl.id?" sel":""}" data-id="${pl.id}"><i class="pin-dot k-${pl.k}">${dseq?i+1:pl.no}</i><span><b>${esc(pl.n)}</b><small>${KT[pl.k]}${here?"":` · อยู่ในแผนที่${PANELS[panelOfPlace(pl)].name}`}</small></span></button></li>`;
+  }).join("");
+
+  const pl = ms.sel && PBY[ms.sel], mc = document.getElementById("mcall");
+  mc.hidden = !pl;
+  if (pl) mc.innerHTML = `<i class="pin-dot k-${pl.k}"></i><span><b>${esc(pl.n)}</b><small>${KT[pl.k]} · ${pl.days.map(x=>x.label).join(", ")}</small></span><em>รายละเอียด ↓</em>`;
+  document.getElementById("mdetail").innerHTML = pl ? `
+    ${PLACE_ART[pl.id]?`<div class="mart">${artSvg(PLACE_ART[pl.id],pl.n)}</div>`:""}
+    <span class="mtype k-${pl.k}">${KT[pl.k]}</span>
+    <h3>${esc(pl.n)}</h3>${zhOf(pl.id)?`<p class="zhn" lang="zh-CN">${esc(zhOf(pl.id))}</p>`:""}
+    <p>${esc(pl.th)}</p>
+    <dl><dt>${icon("i-move")}</dt><dd>${esc(pl.m)}</dd><dt>${icon("i-clock")}</dt><dd class="mdays">${pl.days.map(x=>`<a href="#day-${x.id}">${x.label} · ${esc(x.title)}</a>`).join("")}</dd></dl>
+    ${pl.approx?`<p class="warnline">${icon("i-alert")}ตำแหน่งหรือสาขายังไม่แน่ชัด ให้เช็กใน Amap ก่อนไป</p>`:""}
+    <div class="mlinks">${drvBtn(pl.id,pl.n)}${pl.u?`<a class="mbtn" href="${esc(pl.u)}" target="_blank" rel="noopener noreferrer">${icon("i-pin")}${pl.u.includes("google")?"เปิดใน Google Maps":pl.u.includes("amap")?"เปิดใน Amap":"เปิดข้อมูลร้าน"}</a>`:""}<a class="mbtn" href="${photoQ(pl.n.replace(/ · .*/,""),panelOfPlace(pl)==="hk"?"hk":"sh")}" target="_blank" rel="noopener noreferrer">${icon("i-see")}ดูรูปจริง</a></div>`
+    : `<h3>${icon("i-pin")}แตะหมุดบนแผนที่</h3><p>${ms.day?"เส้นประคือลำดับการเดินทางของวันนั้น ":""}เลือกหมุดหรือชื่อในรายการ เพื่อดูว่าเป็นกิจกรรมอะไร อยู่วันไหน และลงสถานีไหน</p>`;
+  i18n(document.querySelector('[data-view="map"]'));
+}
+
+function centerOn(id){
+  const mbox = document.getElementById("mbox"), b = mbox.querySelector(`.pin[data-id="${id}"]`);
+  if (!b || ms.zoom===1) return;
+  mbox.scrollTo({left: b.offsetLeft - mbox.clientWidth/2, top: b.offsetTop - mbox.clientHeight/2, behavior:"smooth"});
+}
+function mapSelect(id){
+  const pl = PBY[id]; if (!pl) return;
+  const k = panelOfPlace(pl);
+  if (k !== ms.panel){ ms.panel = k; ms.zoom = 1; }
+  ms.sel = id; renderMap(); centerOn(id);
+}
+function mapDay(id){ ms.day = id || null; ms.sel = null; ms.zoom = 1; if (id) ms.panel = PANEL_OF[id]; renderMap(); document.getElementById("mbox").scrollTo(0,0); }
+function mapZoom(d){
+  const mbox = document.getElementById("mbox"), i = ZOOMS.indexOf(ms.zoom)+d; if (i<0||i>=ZOOMS.length) return;
+  const cx = (mbox.scrollLeft + mbox.clientWidth/2)/mbox.scrollWidth, cy = (mbox.scrollTop + mbox.clientHeight/2)/mbox.scrollHeight;
+  ms.zoom = ZOOMS[i]; renderMap();
+  mbox.scrollTo(cx*mbox.scrollWidth - mbox.clientWidth/2, cy*mbox.scrollHeight - mbox.clientHeight/2);
+}
+function bindMap(){
+  const v = document.querySelector('[data-view="map"]');
+  v.addEventListener("click", e=>{
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.id==="mcall") { const d = document.getElementById("mdetail"); window.scrollTo({top: d.getBoundingClientRect().top + scrollY - stickH()}); }
+    else if (t.dataset.id) mapSelect(t.dataset.id);
+    else if (t.dataset.panel){ ms.panel = t.dataset.panel; ms.sel = null; ms.zoom = 1; renderMap(); }
+    else if ("mday" in t.dataset) mapDay(t.dataset.mday);
+    else if (t.id==="zin") mapZoom(1);
+    else if (t.id==="zout") mapZoom(-1);
+  });
+}
+
+const app = document.getElementById("app");
+app.innerHTML = overviewView() + mapView() + DAYS.map(dayView).join("");
+bindMap();
+const views = [...app.querySelectorAll("[data-view]")];
+const tabs = [...rail.querySelectorAll(".tab")];
+const STEPS = ["overview", ...DAYS.map(x=>"day-"+x.id)];
+const ORDER = ["overview","map", ...DAYS.map(x=>"day-"+x.id)];
+
+/* ---------- today / now ---------- */
+function mins(s){ const m = s.match(/(\d{1,2}):(\d{2})/g); return m ? m.map(t=>{const [h,mm]=t.split(":").map(Number);return h*60+mm;}) : null; }
+function markNow(){
+  const tk = todayKey(), n = nowLocal(), cur = n.getHours()*60+n.getMinutes();
+  tabs.forEach(t=>{ t.classList.remove("today"); t.querySelector(".now-flag")?.remove(); });
+  const day = DAYS.find(x=>x.key8===tk);
+  app.querySelectorAll(".ev").forEach(e=>e.classList.remove("now","past"));
+  if (!day) return;
+  const tab = rail.querySelector(`[href="#day-${day.id}"]`);
+  tab.classList.add("today"); tab.insertAdjacentHTML("beforeend",'<span class="now-flag">วันนี้</span>');
+  const evs = [...app.querySelectorAll(`[data-view="day-${day.id}"] .ev`)];
+  evs.forEach((e,i)=>{
+    const r = mins(e.dataset.t); if (!r) return;
+    let [a,b] = r.length>1 ? r : [r[0], r[0]+60];
+    if (/\+1/.test(e.dataset.t) || b < a) b += 1440;
+    if (/^ถึง/.test(e.dataset.t)) { b = a; a = 0; }
+    if (cur >= a && cur < b) e.classList.add("now");
+    else if (cur >= b) e.classList.add("past");
+  });
+  const box = app.querySelector(`[data-view="day-${day.id}"] .nu`), nowEv = evs.filter(e=>e.classList.contains("now")).pop();
+  const nx = evs.map(e=>[e,(mins(e.dataset.t)||[])[0]]).find(([e,a])=>a>cur && !/^ถึง/.test(e.dataset.t));
+  const row = (e,lbl,extra="") => `<button type="button" data-ev="${e.id}"><small><span>${lbl}</span>${extra}</small><b>${e.querySelector("h4").textContent}</b></button>`;
+  const left = nx && nx[1]-cur, h = nx && Math.floor(left/60), mm = nx && left%60;
+  box.innerHTML = (nowEv?row(nowEv,"ตอนนี้"):"") + (nx?row(nx[0],"ถัดไป "+nx[0].dataset.t.slice(0,5),`<span>อีก${h?` ${h} ชม.`:""}${mm?` ${mm} นาที`:""}</span>`):"");
+  box.hidden = !box.innerHTML;
+  i18n();
+}
+
+/* ---------- router ---------- */
+function setTitle(id = current){
+  const d = DAYS.find(x=>"day-"+x.id===id);
+  document.title = (d ? tr(d.title) + " · " + tr(d.label) : tr(id==="map" ? "แผนที่กิจกรรม" : "เซี่ยงไฮ้ & ฮ่องกง")) + " · Trip Planner";
+}
+let current = null;
+function show(id, {focus=false, scroll=true} = {}){
+  if (!ORDER.includes(id)) id = "overview";
+  const changed = id !== current;
+  views.forEach(v=>v.hidden = v.dataset.view !== id);
+  tabs.forEach(t=>t.hash==="#"+id ? t.setAttribute("aria-current","page") : t.removeAttribute("aria-current"));
+  const v = views.find(v=>v.dataset.view===id);
+  const h = v.querySelector("h1,h2");
+  setTitle(id);
+  if (id==="map") renderMap();
+  const tab = tabs.find(t=>t.hash==="#"+id);
+  if (tab) { const r = tab.getBoundingClientRect(), rr = rail.getBoundingClientRect(); if (r.left < rr.left || r.right > rr.right) rail.scrollTo({left: tab.offsetLeft - 8, behavior: changed && current ? "smooth" : "auto"}); }
+  if (scroll && changed) window.scrollTo(0,0);
+  if (focus) h.focus({preventScroll:true});
+  current = id;
+  const si = STEPS.indexOf(id), bn = document.getElementById("bnav");
+  bn.querySelector('[data-step="-1"]').disabled = si <= 1;
+  bn.querySelector('[data-step="1"]').disabled = si < 0 || si >= STEPS.length-1;
+  const nx = STEPS[si+1], pv = STEPS[si-1], lbl = k => k==="overview" ? "ภาพรวม" : DAYS.find(x=>"day-"+x.id===k)?.label;
+  bn.querySelector('[data-step="1"] span').textContent = si>=0 && nx ? lbl(nx) : "ถัดไป";
+  bn.querySelector('[data-step="-1"] span').textContent = si>1 ? lbl(pv) : "ก่อนหน้า";
+  bn.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on", a.dataset.nav===id));
+  i18n(bn);
+}
+function go(id){
+  /* some file previews forbid history changes: the view must still switch */
+  try { if (location.hash !== "#"+id) history.pushState(null,"","#"+id); } catch {}
+  show(id,{focus:true});
+}
+function step(d){ const c = STEPS.indexOf(current); if (c<0) return; const i = c + d; if (i>=0 && i<STEPS.length) go(STEPS[i]); }
+
+document.addEventListener("click", e=>{
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const id = a.hash.slice(1);
+  if (id === "overview-stays" || id === "overview-times") return;
+  e.preventDefault();
+  if (a.dataset.mapday){ ms.day = a.dataset.mapday; ms.panel = PANEL_OF[ms.day]; ms.sel = null; ms.zoom = 1; }
+  if (a.dataset.mapsel && PBY[a.dataset.mapsel]){ ms.day = null; ms.sel = a.dataset.mapsel; ms.panel = panelOfPlace(PBY[ms.sel]); ms.zoom = 1; }
+  go(id);
+});
+window.addEventListener("popstate", ()=>show(location.hash.slice(1)||"overview",{focus:true}));
+window.addEventListener("hashchange", ()=>{ const id = location.hash.slice(1); if (ORDER.includes(id) && id!==current) show(id,{focus:true}); });
+app.addEventListener("click", e=>{
+  const c = e.target.closest("[data-ev]"); if (!c) return;
+  const el = document.getElementById(c.dataset.ev); if (!el) return;
+  window.scrollTo({top: el.getBoundingClientRect().top + scrollY - stickH(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+});
+const drv = document.getElementById("drv"), drvZh = document.getElementById("drv-zh"), drvCopy = document.getElementById("drv-copy");
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-drv]"); if (!b) return;
+  const id = b.dataset.drv, h = HOTELS[id];
+  drvZh.textContent = zhOf(id); document.getElementById("drv-en").textContent = h ? h.n+" · "+h.addr : PBY[id].n;
+  drvCopy.textContent = "คัดลอกชื่อจีน"; i18n(drv); drv.showModal();
+});
+document.getElementById("drv-close").addEventListener("click", ()=>drv.close());
+drv.addEventListener("click", e=>{ if (e.target===drv) drv.close(); });
+drvCopy.addEventListener("click", async ()=>{
+  try { await navigator.clipboard.writeText(drvZh.textContent); drvCopy.textContent = "คัดลอกแล้ว"; }
+  catch { getSelection().selectAllChildren(drvZh); drvCopy.textContent = "กดค้างที่ชื่อเพื่อคัดลอก"; }
+  i18n(drv);
+});
+window.addEventListener("beforeprint", ()=>document.querySelectorAll("details").forEach(d=>d.open=true));
+document.getElementById("bnav").addEventListener("click", e=>{ const b = e.target.closest("[data-step]"); if (b && !b.disabled) step(+b.dataset.step); });
+document.addEventListener("keydown", e=>{
+  if (e.target.closest("input,textarea,select,[contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key==="ArrowRight") step(1); else if (e.key==="ArrowLeft") step(-1);
+});
+let sx=0, sy=0, st=0;
+app.addEventListener("touchstart", e=>{ if (e.target.closest(".mapbox")) { st = 0; return; } const t=e.touches[0]; sx=t.clientX; sy=t.clientY; st=Date.now(); }, {passive:true});
+app.addEventListener("touchend", e=>{
+  const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+  if (Date.now()-st < 600 && Math.abs(dx) > 70 && Math.abs(dy) < 45) step(dx<0?1:-1);
+}, {passive:true});
+
+/* boot: hash wins; otherwise open today's day during the trip */
+let start = location.hash.slice(1);
+if (!ORDER.includes(start)) { const d = DAYS.find(x=>x.key8===todayKey()); start = d ? "day-"+d.id : "overview"; }
+applyLang(); markNow(); show(start,{scroll:false}); i18n();
+setInterval(markNow, 60000);
+document.addEventListener("visibilitychange", ()=>{ if (!document.hidden) markNow(); });
+})();
+</script>
+
+</body>
+</html>

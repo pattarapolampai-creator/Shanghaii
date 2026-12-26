@@ -1,0 +1,7 @@
+{
+  "name": "shanghai-hongkong-trip",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "test": "node test.mjs" },
+  "devDependencies": { "playwright": "^1.40.0" }
+}
