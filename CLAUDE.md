@@ -24,6 +24,9 @@ npm test        # run after every change
 - `HOTELS`: hotel cards. `PLACES`: map pins, `approx:true` draws a dashed pin. `SEQ`: pin order for each day. Change `SEQ` when a day's stops change.
 - Key times on the overview are written by hand in `overviewView()`. Its pictures are `HIGHLIGHTS` and `DAY_THUMB`.
 
+## Welcome screen
+`welcome()` and `skyline()` in `src/index.html`. Shown once a day (`trip-welcome` in the browser), never over a link with a `#day`. The plane stops where the trip is today. It can always be passed with one tap, also while it is moving.
+
 ## Language
 - Write new text in Thai, then add the English to `src/en.js`. Text joined with " · " is translated part by part, so add each part.
 - Dates, "Line 2/10", counts and similar patterns are handled by `RULES`.

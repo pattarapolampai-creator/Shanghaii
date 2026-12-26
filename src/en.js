@@ -1,5 +1,9 @@
 /* English text. Key = the Thai text exactly as written in index.html (split at " · "). Keep it short and plain. */
 window.TRIP_EN = {
+ "ดูแผนทริป": "See the trip plan",
+ "เปิดหน้าต้อนรับอีกครั้ง": "Show the welcome screen again",
+ "ดูภาพรวมทริป": "See the whole trip",
+ "วันก่อนออกเดินทาง": "days to go",
  "ไฮไลต์ของทริป": "Trip highlights",
  "แตะรูปเพื่อเปิดแผนวันนั้น": "Tap a photo to open that day",
  "ตึกสูง Lujiazui": "Lujiazui towers",
