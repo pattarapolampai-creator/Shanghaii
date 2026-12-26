@@ -1,9 +1,7 @@
 /* English text. Key = the Thai text exactly as written in index.html (split at " · "). Keep it short and plain. */
 window.TRIP_EN = {
- "ดูแผนทริป": "See the trip plan",
- "เปิดหน้าต้อนรับอีกครั้ง": "Show the welcome screen again",
- "ดูภาพรวมทริป": "See the whole trip",
  "วันก่อนออกเดินทาง": "days to go",
+ "เปิดหน้าต้อนรับอีกครั้ง": "Show the welcome screen again",
  "ไฮไลต์ของทริป": "Trip highlights",
  "แตะรูปเพื่อเปิดแผนวันนั้น": "Tap a photo to open that day",
  "ตึกสูง Lujiazui": "Lujiazui towers",
@@ -530,7 +528,6 @@ window.TRIP_EN = {
  "เส้นประคือลำดับการเดินทางของวันนั้น เลือกหมุดหรือชื่อในรายการ เพื่อดูว่าเป็นกิจกรรมอะไร อยู่วันไหน และลงสถานีไหน": "The dashed line shows the order for that day. Choose a pin or a name in the list to see what it is, which day you go and which station to use.",
  "สว่าง": "Light",
  "มืด": "Dark",
- "วันก่อนออกเดินทาง": "days to go",
  "บิน 13:55 จากสุวรรณภูมิ": "Fly from Suvarnabhumi (BKK) at 13:55",
  "จบทริป": "Trip finished",
  "หวังว่าจะสนุกนะ": "Hope you had a great time",

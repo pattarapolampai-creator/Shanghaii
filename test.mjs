@@ -9,7 +9,7 @@ const open = async (url, opt = {}, time = "2026-12-28T15:00:00", enter = true) =
   const ctx = await browser.newContext(opt), p = await ctx.newPage(); p.setDefaultTimeout(5000);
   p.on("pageerror", e => bad.push(`${url} ${e.message}`));
   await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-  await p.clock.setFixedTime(new Date(time)); await p.goto(url); await p.waitForTimeout(150); if (enter) { await p.click(".wel-go"); await p.waitForSelector(".wel", { state: "detached" }); } return p;
+  await p.clock.setFixedTime(new Date(time)); await p.goto(url); await p.waitForTimeout(150); if (enter && await p.locator(".wel").count()) { await p.click(".wel-skip"); await p.waitForSelector(".wel", { state: "detached" }); } return p;
 };
 for (const file of ["src/index.html", "index.html"]) for (const lang of ["th", "en"]) for (const width of [360, 390, 768, 1200]) {
   const tag = `${file} ${lang} ${width}`, p = await open(at(file).href + "?lang=" + lang, { viewport: { width, height: 850 } });
@@ -47,14 +47,13 @@ for (const t of ["2026-12-01T10:00:00", "2026-12-26T19:30:00", "2027-01-04T10:00
   const p = await open(at("index.html").href + "?lang=en", {}, t), m = await p.evaluate(() => [...(window.TRIP_MISSING || [])]);
   if (m.length) bad.push(t + ": no English for " + m.join(" | ")); await p.context().close();
 }
-for (const [width, height] of [[360, 640], [390, 844], [768, 1024], [1440, 800]]) for (const lang of ["th", "en"]) { // welcome screen
+for (const [width, height] of [[360, 560], [390, 780], [844, 390], [768, 1024], [1440, 800]]) for (const lang of ["th", "en"]) { // welcome screen
   const url = at("index.html").href + "?lang=" + lang, tag = `welcome ${lang} ${width}`, p = await open(url, { viewport: { width, height } }, undefined, false);
-  (await p.evaluate(() => { const o = [], a = document.querySelector(".wel-all").getBoundingClientRect(), h = document.querySelector(".wel-line").getBoundingClientRect(), s = document.querySelector(".wel-sub").getBoundingClientRect();
-    if (a.bottom > innerHeight) o.push("buttons below the screen"); if (s.bottom > h.top) o.push("title covers the line"); if (document.querySelector(".wel").scrollWidth > innerWidth) o.push("too wide");
-    if (window.TRIP_MISSING) o.push("no English for " + [...TRIP_MISSING].join(" | ")); return o; })).forEach(x => bad.push(tag + ": " + x));
-  await p.click(".wel-all"); await p.waitForSelector(".wel", { state: "detached" });
-  if (await p.evaluate(() => location.hash) !== "#overview") bad.push(tag + ": did not open the overview");
-  await p.goto(url); await p.waitForTimeout(150); if (await p.locator(".wel").count()) bad.push(tag + ": shown twice in one day");
+  (await p.evaluate(() => { const o = [], q = c => document.querySelector(c).getBoundingClientRect();
+    if (q(".wel-skip").bottom > innerHeight) o.push("skip button below the screen"); if (q(".wel-top").bottom > q(".wel-bot").top) o.push("title covers the loading bar"); if (q(".wel-top b").width > innerWidth) o.push("too wide");
+    return o; })).forEach(x => bad.push(tag + ": " + x));
+  await p.waitForSelector(".wel", { state: "detached", timeout: 7000 }).catch(() => bad.push(tag + ": does not close by itself"));
+  if (await p.evaluate(() => location.hash || document.documentElement.style.overflow)) bad.push(tag + ": left something behind");
   await p.click("#again"); if (!await p.locator(".wel").count()) bad.push(tag + ": footer button does not open it"); await p.keyboard.press("Escape"); await p.waitForSelector(".wel", { state: "detached" });
   await p.context().close();
   const q = await open(url + "#day-12-30", { viewport: { width, height } }, undefined, false); if (await q.locator(".wel").count()) bad.push(tag + ": covers a link to one day"); await q.context().close();
@@ -62,7 +61,7 @@ for (const [width, height] of [[360, 640], [390, 844], [768, 1024], [1440, 800]]
 { // file previews: inside a sandboxed frame, and with scripts off
   const p = await (await browser.newContext()).newPage(); await p.setContent('<iframe sandbox="allow-scripts"></iframe>');
   await p.evaluate(h => document.querySelector("iframe").srcdoc = h, readFileSync(at("index.html"), "utf8")); await p.waitForTimeout(600);
-  const v = await p.frames()[1].evaluate(() => { document.querySelector(".wel-go")?.click(); document.querySelector('#rail a[href="#day-12-30"]').click(); return document.querySelector("[data-view]:not([hidden])").dataset.view; });
+  const v = await p.frames()[1].evaluate(() => { document.querySelector(".wel")?.click(); document.querySelector('#rail a[href="#day-12-30"]').click(); return document.querySelector("[data-view]:not([hidden])").dataset.view; });
   if (v !== "day-12-30") bad.push("sandboxed preview: day did not change");
   const q = await (await browser.newContext({ javaScriptEnabled: false })).newPage(); await q.goto(at("index.html").href);
   if ((await q.locator("main").innerText()).length < 5000) bad.push("scripts off: page is empty");

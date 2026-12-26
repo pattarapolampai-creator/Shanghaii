@@ -13,7 +13,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- loads without holding the page back: Google Fonts is often blocked in mainland China -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE everyday travel — a pocket planner you check on the street
    IDEA a metro line: every day is a station, the trip is one coloured route (Shanghai red, Hong Kong blue)
@@ -442,52 +443,45 @@ button.mbtn{font-family:inherit;cursor:pointer}
 :root[lang="en"] .line li.is-today .dt b::after{content:"Today"}
 :root[lang="en"] .ev.now .t::after{content:"Now"}
 
-/* ---------- welcome: blue hour on the Huangpu; the trip is the line along the river ---------- */
-.wel{position:fixed;inset:0;z-index:90;display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#fff;overflow:hidden;background:linear-gradient(#0a1836,#1b3468 45%,#1b3468);outline:0}
-.wel-top{position:relative;z-index:2;padding:calc(18px + env(safe-area-inset-top,0px)) var(--gr) 0 var(--g);max-width:1240px;width:100%;margin:0 auto}
-.wel-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
-.wel-bar button{font:600 14px/1 "IBM Plex Sans Thai",sans-serif;color:#fff;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.4);border-radius:999px;min-width:52px;min-height:44px;padding:0 14px;cursor:pointer}
-.wel h1{font-size:clamp(42px,min(12vw,10vh),84px);font-weight:700;line-height:1.1;margin:clamp(14px,3.5vh,34px) 0 0;text-wrap:balance}
-.wel-sub{font-size:clamp(16px,2.2vw,20px);margin-top:8px}
+/* ---------- welcome: a soup dumpling flies over a smiling Shanghai while the page loads ---------- */
+.wel{--sky:linear-gradient(#ffeedd,#ffd3c0 45%,#ffb0a6);--ink:#1c2a4d;--sun:#fff7e2;--cl:#fff;--far:#f59a9d;--mid:#e27d92;--riv:#2a5fae;
+  position:fixed;inset:0;z-index:90;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;color:var(--ink);background:var(--sky);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.wel.night{--sky:linear-gradient(#141d47,#3b3673 50%,#a8557f);--ink:#fff;--sun:#ffe9a8;--cl:#6f69ab;--far:#5c4a86;--mid:#43396f;--riv:#122a58}
+.wel-top{padding:calc(clamp(20px,7vh,72px) + env(safe-area-inset-top,0px)) 20px 0;animation:wl-in .6s both}
+.wel-top b{display:block;font:700 clamp(38px,min(11vw,11vh),76px)/1.2 Prompt,"IBM Plex Sans Thai",sans-serif;text-wrap:balance}
+.wel-top span{display:block;font:600 clamp(17px,2.4vw,22px)/1.4 Prompt,"IBM Plex Sans Thai",sans-serif;margin-top:4px}
 .wel-sc{position:relative;min-height:0}
-.wel-sc::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(107 74 134/0),#6b4a86 38%,#d8636b 66%,#f9b36b 88%)}
-.wel-sc svg{overflow:visible;position:absolute;inset:0;width:100%;height:100%}
-.wel-bot{position:relative;z-index:2;background:#0b1a36;padding:0 var(--gr) calc(22px + env(safe-area-inset-bottom,0px)) var(--g)}
-.wel-bot>*{max-width:640px;margin-inline:auto}
-.wel-line{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin-top:-2px;padding-top:24px;text-align:center}
-.wel-line::before,.wel-line u{content:"";position:absolute;top:32px;left:10%;height:4px;border-radius:2px;width:80%;background:rgb(255 255 255/.24)}
-.wel-line u{background:#ff5a6e;width:calc(80%*var(--p));transform-origin:left;animation:wl-grow var(--t) 1.3s cubic-bezier(.45,0,.25,1) both}
-.wel-line i{position:relative;display:block;width:20px;height:20px;margin:0 auto 7px;border-radius:50%;border:4px solid #7d8aa6;background:#0b1a36}
-.wel-line .on i{border-color:#ff5a6e;animation:wl-stop .45s calc(1.3s + var(--t)*var(--d)) cubic-bezier(.3,1.7,.5,1) both}
-.wel-line b{display:block;font:600 15px/1.25 Prompt,sans-serif}
-.wel-line small{display:block;font-size:13px;line-height:1.35;color:#c4cde0}
-.wel-line svg.fly{position:absolute;top:17px;left:calc(10% + 80%*var(--p) - 17px);width:34px;height:34px;padding:7px;border-radius:50%;background:#f2b134;stroke:#2b1c00;fill:none;stroke-width:2;transform:rotate(45deg);animation:wl-fly var(--t) 1.3s cubic-bezier(.45,0,.25,1) both}
-.wel-now{margin-top:18px!important;text-align:center;font-size:17px;line-height:1.45}
-.wel-now b{font-family:Prompt,"IBM Plex Sans Thai",sans-serif;font-weight:600}
-.wel-go{display:block;width:100%;min-height:56px;margin-top:12px!important;border:0;border-radius:16px;background:#c8102e;color:#fff;font:600 18px/1.2 Prompt,"IBM Plex Sans Thai",sans-serif;cursor:pointer}
-.wel-go:hover{background:#dc1a39}
-.wel-all{display:block;min-height:44px;margin-top:4px!important;padding:0 16px;border:0;background:none;color:#fff;font:500 16px/1.2 "IBM Plex Sans Thai",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.wel-wipe{position:absolute;z-index:3;width:40px;height:40px;margin:-20px;border-radius:50%;background:#c8102e;transform:scale(0);pointer-events:none}
-.wel.out .wel-wipe{transform:scale(var(--s));transition:transform .55s cubic-bezier(.6,0,.3,1)}
-.wel.gone{opacity:0;transition:opacity .3s}
-.wel-top>*{animation:wl-in .8s both}
-.wel h1{animation-delay:.12s}.wel-sub{animation-delay:.24s!important}
-.wl-l{animation:wl-rise 1.3s cubic-bezier(.16,.85,.3,1) both}
-.wl-l2{animation-delay:.15s}.wl-t{animation:wl-rise 1.4s calc(.35s + var(--i)*.13s) cubic-bezier(.16,.95,.3,1) both}
-.wl-w{animation:wl-lit .5s calc(1.3s + var(--i)*.16s) steps(2) both}
-.wl-glow{transform-box:fill-box;transform-origin:center;animation:wl-pulse 2.8s 2s ease-in-out infinite alternate}
-.wl-f line{stroke-linecap:round;stroke-width:2.5;stroke-dasharray:14 60;stroke-dashoffset:15;animation:wl-fire 3.6s calc(2.2s + var(--i)*1.15s) ease-out infinite}
-.wl-b{animation:wl-boat 26s linear infinite}
-@keyframes wl-in{from{opacity:0;transform:translateY(14px)}}
-@keyframes wl-rise{from{transform:translateY(430px)}}
-@keyframes wl-lit{from{opacity:0}}
-@keyframes wl-pulse{from{opacity:.25;transform:scale(.9)}to{opacity:.7;transform:scale(1.15)}}
-@keyframes wl-fire{0%{stroke-dashoffset:15;opacity:0}8%{opacity:1}40%{stroke-dashoffset:-34;opacity:1}60%,100%{stroke-dashoffset:-50;opacity:0}}
-@keyframes wl-grow{from{transform:scaleX(0)}}
-@keyframes wl-fly{from{left:calc(10% - 17px)}}
-@keyframes wl-stop{from{border-color:#7d8aa6}50%{transform:scale(1.4)}}
-@keyframes wl-boat{from{transform:translateX(-260px)}to{transform:translateX(320px)}}
-@media (max-height:640px){.wel h1{font-size:clamp(34px,9vw,56px);margin-top:4px}.wel-bot{padding-bottom:10px}.wel-now{margin-top:10px!important}}
+.wel-sc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wel-bot{position:relative;background:var(--riv);color:#fff;padding:8px 20px calc(18px + env(safe-area-inset-bottom,0px));font-size:16px}
+.wel-bar{display:block;width:min(300px,76vw);height:14px;margin:0 auto 10px;border-radius:9px;background:rgb(255 255 255/.25);overflow:hidden}
+.wel-bar i{display:block;height:100%;border-radius:9px;background:#ffd166;transform:translateX(-12%);animation:wl-load 2.4s cubic-bezier(.3,.5,.4,1) both}
+.wel.done .wel-bar i{transform:none;animation:none;transition:transform .3s}
+.wel-skip{display:block;margin:2px auto 0;min-height:44px;padding:0 20px;border:0;background:none;color:#fff;font:500 15px/1 "IBM Plex Sans Thai",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.wl-fly{position:absolute;z-index:1;left:46%;top:5%;width:clamp(128px,min(36vw,24vh),200px);transform:translateX(-50%);animation:wl-fly 2.3s .15s cubic-bezier(.2,.65,.35,1) both}
+.wl-fly svg{display:block;width:100%;height:auto;overflow:visible;animation:wl-bob 1.1s ease-in-out infinite alternate}
+.wel.done .wl-fly{transform:translate(60vw,-60%) rotate(-9deg);animation:none;transition:transform .55s cubic-bezier(.6,0,.9,.6)}
+.wel.out{animation:wl-iris .75s cubic-bezier(.5,0,.3,1) forwards;pointer-events:none}
+.wl-up{animation:wl-up .8s calc(.1s + var(--i)*.14s) cubic-bezier(.2,1.5,.45,1) both}
+.wl-hop{transform-box:fill-box;transform-origin:50% 100%;animation:wl-hop .55s calc(1s + var(--i)*.14s) ease-in-out infinite alternate}
+.wl-eye{animation:wl-look 2.3s .15s ease-in-out both}
+.wl-lid{transform-box:fill-box;transform-origin:center;animation:wl-blink 2.2s calc(.9s + var(--i)*.3s) infinite}
+.wl-hi{transform-box:fill-box;transform-origin:20% 100%;animation:wl-pop .4s 1.35s cubic-bezier(.3,1.8,.5,1) both}
+.wl-c{animation:wl-drift 9s ease-in-out infinite alternate}
+.wl-boat{transform-box:fill-box;transform-origin:50% 100%;animation:wl-rock 1.3s ease-in-out infinite alternate}
+.wl-st{animation:wl-steam 1.2s calc(var(--i)*.4s) ease-out infinite}
+@keyframes wl-in{from{opacity:0;transform:translateY(12px)}}
+@keyframes wl-load{from{transform:translateX(-100%)}}
+@keyframes wl-fly{from{transform:translate(calc(-50vw - 100%),40%) rotate(-6deg)}}
+@keyframes wl-bob{from{transform:translateY(5px) rotate(1.5deg)}to{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes wl-up{from{transform:translateY(460px)}}
+@keyframes wl-hop{to{transform:scale(1.03,.965)}}
+@keyframes wl-look{from{transform:translate(-3px,0)}}
+@keyframes wl-blink{0%,90%,100%{transform:none}95%{transform:scaleY(.1)}}
+@keyframes wl-pop{from{transform:scale(0)}}
+@keyframes wl-drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+@keyframes wl-rock{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes wl-steam{from{opacity:.9;transform:translateY(4px)}to{opacity:0;transform:translateY(-10px)}}
+@keyframes wl-iris{from{clip-path:circle(120vmax at 50% 62%)}60%,72%{clip-path:circle(15vmin at 50% 62%)}to{clip-path:circle(0 at 50% 62%)}}
 @media print{.wel{display:none!important}}
 
 /* ---------- mobile ---------- */
@@ -559,6 +553,55 @@ html:not(.js) [data-view]{scroll-margin-top:84px;animation:none}
 </style>
 </head>
 <body>
+<script>
+/* ---------- welcome ----------
+   Runs before the rest of the page has arrived, so it covers the real loading. It stays about 3 seconds, or longer
+   on a slow network, then goes away by itself. A tap or any key passes it. Not shown when the link has a #day. */
+function tripWelcome(){
+  if (document.querySelector(".wel")) return;
+  const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let en = false; try { en = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("trip-lang")) === "en"; } catch {}
+  const theme = root.getAttribute("data-theme"), night = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const n = new Date(), day = Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate()) - new Date(2026,11,26))/864e5) + 1;
+  const when = day < 1 ? (en ? `${1-day} days to go` : `อีก ${1-day} วัน`) : day > 10 ? (en ? "10 days · 2 cities" : "10 วัน · 2 เมือง") : (en ? `Day ${day} of 10` : `วันที่ ${day} จาก 10`);
+  const face = (x,y,i,k=1) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="wl-eye"><g class="wl-lid" style="--i:${i}"><circle cx="-9" r="3.6"/><circle cx="9" r="3.6"/><circle cx="-7.8" cy="-1.3" r="1.2" fill="#fff"/><circle cx="10.2" cy="-1.3" r="1.2" fill="#fff"/></g></g><path d="M-4.5 5q4.5 5.5 9 0" fill="none" stroke="#1c2a4d" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="-16" cy="5.5" rx="4.5" ry="2.8" fill="#ff5d73" opacity=".5"/><ellipse cx="16" cy="5.5" rx="4.5" ry="2.8" fill="#ff5d73" opacity=".5"/></g>`;
+  const box = (x,y,w,h,f,r=6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+  const pal = (i,body) => `<g class="wl-up" style="--i:${i}"><g class="wl-hop">${body}</g></g>`;
+  let far = "", mid = "";
+  for (let i=0, x=-1300; x<1700; i++) { const w = 46+i*37%34, h = 60+i*53%74; far += box(x,360-h,w+8,h+30,"var(--far)",9); x += w; }
+  for (let i=0, x=-1290; x<1700; i++) { const w = 38+i*29%30, h = 26+i*41%46; mid += box(x,360-h,w+6,h+30,"var(--mid)",8) + (i%2 ? box(x+10,360-h+10,7,8,"#ffe08a",2)+box(x+22,360-h+10,7,8,"#ffe08a",2) : ""); x += w; }
+  const cloud = (x,y,k) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="wl-c" fill="var(--cl)"><circle cx="0" cy="0" r="15"/><circle cx="20" cy="-8" r="20"/><circle cx="43" cy="0" r="14"/><rect x="-15" y="-2" width="72" height="17" rx="8.5"/></g></g>`;
+  const pearl = `<path d="M74 370L89 205h10l15 165h-11l-9-100-9 100z" fill="#ffc0c9"/>${box(90,72,8,150,"#ffc0c9",4)}<circle cx="94" cy="72" r="6" fill="#ff5d73"/><circle cx="94" cy="150" r="23" fill="#ff5d73"/><path d="M71 150h46" stroke="#ffc0c9" stroke-width="4"/><circle cx="94" cy="262" r="38" fill="#ff5d73"/><ellipse cx="80" cy="238" rx="10" ry="6" fill="#ffa1ae" transform="rotate(-32 80 238)"/>${face(94,264,0,1.15)}`;
+  const jin = `${box(175.5,118,5,40,"#e79a1c",2)}${box(166,142,24,40,"#ffd166")}${box(159,168,38,60,"#ffd166")}${box(153,205,50,80,"#ffd166")}${box(147,246,62,124,"#ffd166")}<path d="M153 246h50M159 205h38M166 168h24" stroke="#e79a1c" stroke-width="4" stroke-linecap="round"/>${face(178,284,1)}`;
+  const opener = `<path d="M216 370l9-252q1-10 10-10h24q9 0 10 10l9 252z" fill="#67aef5"/><path d="M234 120h26l-3 24h-20z" fill="${night?"#3b3673":"#ffd3c0"}"/>${face(247,206,2)}<path d="M236 250h22M235 268h24M234 286h26" stroke="#a9d3ff" stroke-width="5" stroke-linecap="round"/>`;
+  const tall = `<path d="M288 370C286 240 292 120 300 66q18-22 36-4c8 60 16 180 14 308z" fill="#3fbf9f"/><path d="M328 54c-20 90 24 180-4 316" fill="none" stroke="#a5ecd8" stroke-width="6" stroke-linecap="round"/>${face(318,160,3)}`;
+  const boat = `<g transform="translate(205 0)"><g class="wl-boat"><path d="M40 376h84q-6 22-22 22H62q-16 0-22-22z" fill="#8a4b2d"/><path d="M82 376v-62" stroke="#5e3220" stroke-width="4"/><path d="M86 316q34 18 32 54H86zM78 326q-24 14-26 44h26z" fill="#d81e3a"/><path d="M87 334h23M87 352h30M76 344H62M76 358H55" stroke="#ff8f9d" stroke-width="2.5"/></g></g>`;
+  const plane = `<svg viewBox="0 0 170 120" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path class="wl-st" style="--i:0" d="M80 12q-5-5 0-10"/><path class="wl-st" style="--i:1.5" d="M94 12q-5-5 0-10"/></g>
+    <path d="M56 66C46 44 64 26 80 21q7-7 14 0c16 5 34 23 24 45z" fill="#fffaf0"/><path d="M87 22c-4 8-14 12-20 14M87 22c-1 8-4 12-7 16M87 22c1 8 4 12 7 16M87 22c4 8 14 12 20 14" fill="none" stroke="#e8c9a6" stroke-width="2.5" stroke-linecap="round"/>${face(87,50,.5)}
+    <path d="M60 64q-20 2-32-8 4 14 32 16z" fill="#d81e3a"/><path d="M20 78L8 46q14-2 20 6l14 24z" fill="#d81e3a"/><path d="M14 78q4-14 34-14h72q34 2 38 20-6 18-44 18H54Q18 100 14 78z" fill="#fff"/><path d="M14 80q3 18 40 22h60q36 0 44-17-50 6-144-5z" fill="#f6d5cf"/><path d="M74 84h34l-24 30q-10 2-10-6z" fill="#d81e3a"/><path d="M132 68q16 3 22 13h-20q-4-5-2-13z" fill="#67aef5"/><g fill="#67aef5"><circle cx="46" cy="78" r="5"/><circle cx="62" cy="77" r="5"/><circle cx="116" cy="78" r="5"/></g></svg>`;
+  const el = document.createElement("div");
+  el.className = "wel" + (night ? " night" : ""); el.setAttribute("role","status"); el.lang = en ? "en" : "th";
+  el.innerHTML = `<div class="wel-top"><b>${en ? "Shanghai &amp; Hong Kong" : "เซี่ยงไฮ้ &amp; ฮ่องกง"}</b><span>${when}</span></div>
+    <div class="wel-sc"><svg viewBox="0 -100 400 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true" fill="#1c2a4d"><circle cx="205" cy="190" r="150" fill="var(--sun)" opacity="${night?.22:.8}"/>${cloud(20,30,1)}${cloud(330,-8,.8)}${cloud(-300,40,1.3)}${cloud(610,20,1.4)}
+      <g class="wl-up" style="--i:0">${far}</g>${pal(3,tall)}${pal(2,opener)}${pal(1,jin)}${pal(0,pearl)}<g class="wl-up" style="--i:1">${mid}</g>
+      <rect x="-1300" y="358" width="3000" height="60" fill="var(--riv)"/><path d="M-20 384h34M150 380h40M250 392h30M330 378h44M-190 382h50M480 386h50M640 380h40M-420 388h60" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>${boat}
+      <g class="wl-hi"><path d="M128 196h62q14 0 14 14v14q0 14-14 14h-48l-16 14 3-16q-15-2-15-14v-12q0-14 14-14z" fill="#fff"/><text x="160" y="225" text-anchor="middle" font-size="22" font-weight="700" font-family="sans-serif" lang="zh">你好!</text></g></svg>
+      <div class="wl-fly">${plane}</div></div>
+    <div class="wel-bot"><span class="wel-bar"><i></i></span>${en ? "Opening your trip plan…" : "กำลังเปิดแผนทริป…"}<button type="button" class="wel-skip">${en ? "Skip" : "ข้าม"}</button></div>`;
+  document.body.prepend(el); root.style.overflow = "hidden";
+  const t0 = performance.now(); let gone = false, skip = false;
+  const loaded = () => document.readyState !== "loading";
+  const close = () => {
+    if (gone) return; gone = true; removeEventListener("keydown", pass, true);
+    const end = () => { el.classList.add("out"); root.style.overflow = ""; setTimeout(()=>el.remove(), calm?0:740); };
+    el.classList.add("done"); setTimeout(end, skip || calm ? 0 : 480);
+  };
+  const pass = () => { skip = true; if (loaded()) close(); };
+  el.addEventListener("click", pass); addEventListener("keydown", pass, true);
+  (function wait(){ if (gone) return; const t = performance.now()-t0; if (loaded() && (skip || t > (calm?1200:2600)) || t > 15000) close(); else setTimeout(wait, 80); })();
+}
+if (!location.hash) tripWelcome();
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
   <symbol id="i-move" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".5"/><circle cx="15" cy="14" r=".5"/></symbol>
@@ -1087,10 +1130,8 @@ html:not(.js) [data-view]{scroll-margin-top:84px;animation:none}
 <script>
 /* English text. Key = the Thai text exactly as written in index.html (split at " · "). Keep it short and plain. */
 window.TRIP_EN = {
- "ดูแผนทริป": "See the trip plan",
- "เปิดหน้าต้อนรับอีกครั้ง": "Show the welcome screen again",
- "ดูภาพรวมทริป": "See the whole trip",
  "วันก่อนออกเดินทาง": "days to go",
+ "เปิดหน้าต้อนรับอีกครั้ง": "Show the welcome screen again",
  "ไฮไลต์ของทริป": "Trip highlights",
  "แตะรูปเพื่อเปิดแผนวันนั้น": "Tap a photo to open that day",
  "ตึกสูง Lujiazui": "Lujiazui towers",
@@ -1617,7 +1658,6 @@ window.TRIP_EN = {
  "เส้นประคือลำดับการเดินทางของวันนั้น เลือกหมุดหรือชื่อในรายการ เพื่อดูว่าเป็นกิจกรรมอะไร อยู่วันไหน และลงสถานีไหน": "The dashed line shows the order for that day. Choose a pin or a name in the list to see what it is, which day you go and which station to use.",
  "สว่าง": "Light",
  "มืด": "Dark",
- "วันก่อนออกเดินทาง": "days to go",
  "บิน 13:55 จากสุวรรณภูมิ": "Fly from Suvarnabhumi (BKK) at 13:55",
  "จบทริป": "Trip finished",
  "หวังว่าจะสนุกนะ": "Hope you had a great time",
@@ -1837,7 +1877,7 @@ const ORIG = new WeakMap(), ATTRS = ["aria-label","alt"];
 function i18n(root = document.body){
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? 2 : 1);
   for (let n; n = w.nextNode();){
-    const o = ORIG.get(n), th = o && o.out===n.data ? o.th : n.data; if (!THAI.test(th) || /langbtn|wel-lang/.test(n.parentNode.id+n.parentNode.className) && n.parentNode.nodeName==="BUTTON" && n.parentNode.id!=="themebtn") continue;
+    const o = ORIG.get(n), th = o && o.out===n.data ? o.th : n.data; if (!THAI.test(th) || n.parentNode.id==="langbtn") continue;
     const out = tr(th); ORIG.set(n,{th,out}); if (n.data!==out) n.data = out;
   }
   root.querySelectorAll("[aria-label],[alt]").forEach(e=>{
@@ -2453,70 +2493,12 @@ app.addEventListener("touchend", e=>{
   if (Date.now()-st < 600 && Math.abs(dx) > 70 && Math.abs(dy) < 45) step(dx<0?1:-1);
 }, {passive:true});
 
-/* ---------- welcome ----------
-   Shown once a day, and never over a link to a certain day (#day-12-28). The footer button opens it again. */
-function skyline(){
-  let r = 7; const rnd = () => (r = r*16807%2147483647)/2147483647;
-  const row = (f,lo,hi,w) => { let o = ""; for (let x=-510;x<2110;){ const a=w+rnd()*w*.8, h=lo+rnd()*(hi-lo); o += R(x.toFixed(),(420-h).toFixed(),(a+1).toFixed(),h.toFixed(),f); x += a; } return o; };
-  const lights = (x,y,w,h,n,i,c="#ffd98a") => { let o = ""; for (let k=0;k<n;k++) o += R((x+Math.floor(rnd()*(w/8))*8).toFixed(1),(y+Math.floor(rnd()*(h/11))*11).toFixed(1),3.5,5,c); return `<g class="wl-w" style="--i:${i}">${o}</g>`; };
-  const T = (i,body) => `<g class="wl-t" style="--i:${i}">${body}</g>`, K = "#101f45", E = "#1d3266";
-  const pearl = R(691,60,4,70,"#f3c6d2")+Pa("M686 190h14l3 180h-20z",E)+Pa("M664 420l22-120h6l-14 120zM722 420l-22-120h-6l14 120z",E)+Ci(693,122,9,"#e8486c")+Ci(693,176,24,"#d42a55")+Ci(693,330,31,"#d42a55")+Ci(686,168,7,"#ff9db4")+Ci(684,320,9,"#ff9db4")+
-    `<circle class="wl-glow" cx="693" cy="176" r="46" fill="#ff6f91" opacity=".3"/>`+[690,701,679].map(x=>Ci(x,250,5,"#e8486c")).join("");
-  const jinmao = [[30,150],[25,190],[20,222],[14,246],[7,262]].map(([w,h])=>R(790-w,420-h,w*2,h,K)).join("")+R(788.5,134,3,28,"#ffd98a")+lights(764,280,52,130,34,1);
-  const swfc = Pa("M828 420L838 128h40l10 292z",E)+Pa("M845 137h26l-3 24h-20z","#6b4a86")+lights(842,175,34,235,30,2,"#cfe3ff");
-  const tower = Pa("M905 420C903 270 913 150 922 84Q938 66 954 78C966 150 976 280 976 420z",K)+'<path class="wl-w" style="--i:3" d="M950 80C934 170 958 300 936 420" stroke="#9fd0ff" stroke-width="3.5" fill="none"/>'+lights(914,120,46,290,44,3);
-  const fire = (x,y,c,i) => `<g class="wl-f" style="--i:${i}" transform="translate(${x} ${y})">${range(0,345,24).map(a=>`<line x2="0" y2="-58" stroke="${c}" transform="rotate(${a})"/>`).join("")}</g>`;
-  return `<svg viewBox="-500 0 2600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${fire(618,96,"#ffd98a",0)}${fire(1012,120,"#ff9db4",1)}${fire(850,62,"#fff",2)}
-    <g class="wl-l">${row("#4a4f8c",60,150,30)}</g><g class="wl-l wl-l2">${row("#2a3a73",40,118,38)}${lights(-500,325,2600,85,300,0)}</g>
-    ${T(0,pearl)}${T(2,swfc)}${T(1,jinmao)}${T(3,tower)}
-    <g class="wl-l wl-l2">${row("#0b1a36",10,44,34)}</g>
-    <g class="wl-b">${Pa("M720 408h92l-12 12h-68z","#c8102e")+R(738,398,48,10,"#fff")+range(742,778,9).map(x=>R(x,401,4,4,"#f2b134")).join("")}</g></svg>`;
-}
-let welcomeEl = null;
-function welcome(){
-  if (welcomeEl) return;
-  const tk = todayKey(), day = DAYS.find(x=>x.key8===tk), before = tk < DAYS[0].key8;
-  const at = day ? {1:.25,9:.75,10:1}[day.n] || .5 : 1; // how far along BKK, CAN, PVG, HKG, BKK the plane is today
-  const stops = [["BKK","กรุงเทพฯ"],["CAN","กวางโจว"],["PVG","เซี่ยงไฮ้"],["HKG","ฮ่องกง"],["BKK","กลับบ้าน"]];
-  const n = nowLocal(), left = Math.round((new Date(2026,11,26)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
-  const el = welcomeEl = document.createElement("div");
-  el.className = "wel"; el.tabIndex = -1; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); el.setAttribute("aria-labelledby","wel-h");
-  el.innerHTML = `<div class="wel-top"><div class="wel-bar"><span>26 ธ.ค. 2026 – 4 ม.ค. 2027</span><button type="button" class="wel-lang"></button></div>
-    <h1 id="wel-h">เซี่ยงไฮ้ &amp; ฮ่องกง</h1><p class="wel-sub">10 วัน · 9 คืน · 2 เมือง</p></div>
-    <div class="wel-sc">${skyline()}</div>
-    <div class="wel-bot"><div class="wel-line" style="--p:${at};--t:${(1+at*1.6).toFixed(1)}s"><u></u>${stops.map(([c,t],i)=>`<span class="${i/4<=at?"on":""}" style="--d:${(i/4/at).toFixed(2)}"><i></i><b>${c}</b><small>${t}</small></span>`).join("")}<svg class="fly" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plane"/></svg></div>
-      <p class="wel-now">${day?`<span>วันนี้</span> · <span>วันที่ ${day.n}/10</span><br><b>${esc(day.title)}</b>`:before?`<b>${left}</b> <span>วันก่อนออกเดินทาง</span>`:"<b>จบทริป</b>"}</p>
-      <button type="button" class="wel-go">${day?"เปิดแผนวันนี้":"ดูแผนทริป"}</button>${day?'<button type="button" class="wel-all">ดูภาพรวมทริป</button>':""}</div><span class="wel-wipe"></span>`;
-  document.body.append(el);
-  const rest = [...document.body.children].filter(e=>e!==el && !/^(SCRIPT|STYLE)$/.test(e.nodeName)); rest.forEach(e=>e.inert = true);
-  document.documentElement.style.overflow = "hidden";
-  const lb = el.querySelector(".wel-lang"), setLb = () => { lb.textContent = lang==="en" ? "ไทย" : "EN"; lb.lang = lang==="en" ? "th" : "en"; };
-  setLb(); i18n(el); el.focus({preventScroll:true});
-  lb.addEventListener("click", ()=>{ document.getElementById("langbtn").click(); setLb(); });
-  const close = (id,btn) => {
-    if (el.classList.contains("out")) return;
-    const b = btn.getBoundingClientRect(), w = el.querySelector(".wel-wipe"), x = b.left+b.width/2, y = b.top+b.height/2;
-    w.style.left = x+"px"; w.style.top = y+"px"; el.style.setProperty("--s", Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))/20)+1);
-    el.classList.add("out");
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(()=>{ rest.forEach(e=>e.inert = false); document.documentElement.style.overflow = ""; go(id); el.classList.add("gone"); setTimeout(()=>{ el.remove(); welcomeEl = null; }, calm?0:300); }, calm?0:560);
-  };
-  const goB = el.querySelector(".wel-go");
-  goB.addEventListener("click", ()=>close(day ? "day-"+day.id : "overview", goB));
-  el.querySelector(".wel-all")?.addEventListener("click", e=>close("overview", e.currentTarget));
-  el.addEventListener("keydown", e=>{ e.stopPropagation(); if (e.key==="Escape" || (e.key==="Enter" && e.target===el)) close(day ? "day-"+day.id : "overview", goB); });
-}
-document.getElementById("again").addEventListener("click", welcome);
+document.getElementById("again").addEventListener("click", ()=>{ scrollTo(0,0); tripWelcome(); });
 
 /* boot: hash wins; otherwise open today's day during the trip */
 let start = location.hash.slice(1);
 if (!ORDER.includes(start)) { const d = DAYS.find(x=>x.key8===todayKey()); start = d ? "day-"+d.id : "overview"; }
-const linked = ORDER.includes(location.hash.slice(1));
 applyLang(); markNow(); show(start,{scroll:false}); i18n();
-if (!linked){
-  let seen = ""; try { seen = localStorage.getItem("trip-welcome"); localStorage.setItem("trip-welcome", String(todayKey())); } catch {}
-  if (seen !== String(todayKey())) welcome();
-}
 setInterval(markNow, 60000);
 document.addEventListener("visibilitychange", ()=>{ if (!document.hidden) markNow(); });
 })();

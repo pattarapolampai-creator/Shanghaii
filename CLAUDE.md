@@ -25,7 +25,7 @@ npm test        # run after every change
 - Key times on the overview are written by hand in `overviewView()`. Its pictures are `HIGHLIGHTS` and `DAY_THUMB`.
 
 ## Welcome screen
-`welcome()` and `skyline()` in `src/index.html`. Shown once a day (`trip-welcome` in the browser), never over a link with a `#day`. The plane stops where the trip is today. It can always be passed with one tap, also while it is moving.
+`tripWelcome()` in the first script of `src/index.html`, right after `<body>`: it must stay there, before the days and images, so it shows while they load. It has its own Thai and English text. It runs about 3 seconds on every visit, closes by itself, and any tap or key passes it. A link with a `#day` skips it.
 
 ## Language
 - Write new text in Thai, then add the English to `src/en.js`. Text joined with " · " is translated part by part, so add each part.
