@@ -22,7 +22,7 @@ npm test        # run after every change
   - The type decides the icon and colour (`KIND`). The title decides the picture: a photo (`PHOTO_RULES`, `PLACE_PHOTO` for the map) or, without one, a drawing (`ART_RULES`).
 - To add a place photo: save it in `src/img/spots/`, then add a line to `PHOTO_RULES` and `PLACE_PHOTO`. Crop out people who can be recognised. Add the source to the footer.
 - `HOTELS`: hotel cards. `PLACES`: map pins, `approx:true` draws a dashed pin. `SEQ`: pin order for each day. Change `SEQ` when a day's stops change.
-- Key times on the overview are written by hand in `overviewView()`.
+- Key times on the overview are written by hand in `overviewView()`. Its pictures are `HIGHLIGHTS` and `DAY_THUMB`.
 
 ## Language
 - Write new text in Thai, then add the English to `src/en.js`. Text joined with " · " is translated part by part, so add each part.

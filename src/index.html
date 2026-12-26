@@ -143,7 +143,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .ov-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .line{list-style:none;margin:0;padding:0;position:relative}
 .line li{position:relative}
-.line a{display:grid;grid-template-columns:62px 28px minmax(0,1fr) auto;align-items:center;gap:10px;text-decoration:none;padding:10px 12px 10px 0;border-radius:14px;min-height:64px}
+.line a{display:grid;grid-template-columns:62px 28px minmax(0,1fr) 92px;align-items:center;gap:10px;text-decoration:none;padding:10px 12px 10px 0;border-radius:14px;min-height:64px}
 .line a:hover{background:var(--surface)}
 .line .dt{text-align:right}
 .line .dt b{display:block;font:600 22px/1 Prompt,sans-serif}
@@ -156,7 +156,17 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .line .tx{min-width:0}
 .line .tx b{display:block;font:600 17px/1.35 Prompt,sans-serif}
 .line .tx span{display:block;font-size:14px;color:var(--ink-2);line-height:1.5}
-.line .go{color:var(--ink-3)}
+.line .th img,.line .th svg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--surface-2)}
+/* highlights: one large and six small on a wide screen, a side scroller on a phone */
+.hls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.hls a{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--surface-2);text-decoration:none}
+.hls a:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.hls img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.hls a:hover img{transform:scale(1.04)}
+.hls span{position:absolute;inset:auto 0 0;padding:34px 12px 10px;color:#fff;background:linear-gradient(transparent,rgb(8 14 26/.82))}
+.hls b{display:block;font:600 16px/1.3 Prompt,"IBM Plex Sans Thai",sans-serif}
+.hls a:first-child b{font-size:22px}
+.hls small{font-size:13px;line-height:1.4}
 .line li.is-today a{background:var(--gold-soft)}
 .line li.is-today .dt b::after{content:"วันนี้";display:inline-block;margin-left:4px;font:600 12px/1 "IBM Plex Sans Thai",sans-serif;background:var(--gold);color:#3a2600;padding:3px 5px;border-radius:6px;vertical-align:middle}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-2);margin:0 0 6px 72px}
@@ -396,8 +406,8 @@ img.art{object-fit:cover;background:var(--surface-2)}
   .ev{grid-template-columns:64px 30px minmax(0,1fr);gap:0 10px}
   .ev .t{font-size:13.5px}
   .ev .ic{width:26px;height:26px}
-  .line a{grid-template-columns:50px 24px minmax(0,1fr)}
-  .line .go{display:none}
+  .line a{grid-template-columns:54px 22px minmax(0,1fr) 72px;gap:8px}
+  .line .dt span{font-size:12px;white-space:nowrap}
   .legend{margin-left:0}
   .swipe-hint{display:block}
   .pager b{font-size:15px}
@@ -482,6 +492,11 @@ html:not(.js) [data-view]{scroll-margin-top:84px;animation:none}
   .seg{width:100%}
   .seg button{flex:1 1 auto;padding:8px 6px;font-size:13.5px}
   .ov-head{padding-top:16px}
+  .hls{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1*var(--gr));padding-right:var(--gr)}
+  .hls::-webkit-scrollbar{display:none}
+  .hls a,.hls a:first-child{flex:0 0 58%;aspect-ratio:4/3;scroll-snap-align:start}
+  .hls a:first-child{flex-basis:78%}
+  .hls a:not(:first-child){aspect-ratio:auto}
   .count b{font-size:38px}
 }
 @media print{
@@ -812,6 +827,9 @@ function photo(x, file, eager){
   return `<figure class="photo"><img class="bgi" src="${srcOf(file)}" alt="" aria-hidden="true" ${eager?"":'loading="lazy"'}><img class="fg${x.poster?" contain":""}" src="${srcOf(file)}" alt="${esc(x.alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">${credit}</figure>`;
 }
 
+/* overview pictures: trip highlights [photo, name, day], and one picture for each day in the route list */
+const HIGHLIGHTS = [["yugarden","Yu Garden","12-27"],["jingan","วัดจิ้งอัน","12-28"],["longhua","วัดหลงหัว","12-29"],["wukang","Wukang Mansion","12-29"],["bund","The Bund","12-30"],["towers","ตึกสูง Lujiazui","12-31"],["zootopia","Zootopia","01-01"]];
+const DAY_THUMB = {"12-26":"day-12-26","12-27":"spots/rockbund","12-28":"spots/trees","12-29":"spots/xintiandi","12-30":"spots/northbund","12-31":"spots/disneystore","01-01":"day-01-01","01-03":"day-01-03","01-04":"day-01-04"};
 function overviewView(){
   const tk = todayKey(), first = DAYS[0].key8, last = DAYS[DAYS.length-1].key8;
   const t0 = new Date(2026,11,26), n = nowLocal(), today0 = new Date(n.getFullYear(),n.getMonth(),n.getDate());
@@ -836,6 +854,11 @@ function overviewView(){
     ${photo({img:"https://commons.wikimedia.org/wiki/File:View_from_Shanghai_bund_at_night.jpg",alt:"วิวหอไข่มุกและตึกฝั่ง Pudong จาก The Bund ตอนกลางคืน"},"overview",true)}
   </div>
 
+  <div class="wrap sec hl">
+    <div class="sec-h"><h2>ไฮไลต์ของทริป</h2><p>แตะรูปเพื่อเปิดแผนวันนั้น</p></div>
+    <div class="hls">${HIGHLIGHTS.map(([k,n,d])=>`<a href="#day-${d}"><img src="${srcOf("spots/"+k)}" alt="" decoding="async"><span><b>${esc(n)}</b><small>${DAYS.find(x=>x.id===d).label}</small></span></a>`).join("")}</div>
+  </div>
+
   <div class="wrap sec" id="overview-stays">
     <div class="sec-h"><h2>ที่พักแต่ละคืน</h2><p>9 คืน · ย้ายโรงแรม 4 ครั้ง</p></div>
     <div class="nights">
@@ -853,7 +876,7 @@ function overviewView(){
           <span class="dt"><b>${x.d}</b><span>${MON[x.m]} · ${x.dow}</span></span>
           <span class="dot" aria-hidden="true"><i></i></span>
           <span class="tx"><b>${esc(x.title)}</b><span>${esc(x.short)}</span></span>
-          <span class="go" aria-hidden="true">${icon("i-chev")}</span></a></li>`).join("")}
+          <span class="th" aria-hidden="true">${DAY_THUMB[x.id]?`<img src="${srcOf(DAY_THUMB[x.id])}" alt="">`:artSvg(x.heroArt,"")}</span></a></li>`).join("")}
       </ol>
     </div>
     <aside>

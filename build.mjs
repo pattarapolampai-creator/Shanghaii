@@ -11,7 +11,7 @@ await page.clock.setFixedTime(new Date("2026-12-01T12:00:00")); // before the tr
 await page.goto(at("src/index.html").href);
 let { main, rail } = await page.evaluate(() => {
   const a = document.getElementById("app"), r = document.getElementById("rail");
-  a.querySelectorAll('[data-view="map"],.strip-h,.strip,.count,.bgi,.swipe-hint,.nu,[data-drv],[data-mapday],.hlinks [data-mapsel]').forEach(e => e.remove());
+  a.querySelectorAll('.hl,.line .th,[data-view="map"],.strip-h,.strip,.count,.bgi,.swipe-hint,.nu,[data-drv],[data-mapday],.hlinks [data-mapsel]').forEach(e => e.remove());
   a.querySelectorAll(".hsub a").forEach(e => { e.previousSibling.textContent = e.previousSibling.textContent.replace(/ · $/, ""); e.remove(); });
   a.querySelectorAll("[data-view]").forEach(v => { v.hidden = false; v.id = v.dataset.view; });
   r.querySelector('[href="#map"]').remove();
