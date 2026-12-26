@@ -20,14 +20,15 @@ let { main, rail } = await page.evaluate(() => {
 });
 await browser.close();
 
-for (const f of readdirSync(at("src/img"))) {
-  const key = f.replace(".webp", ""), data = readFileSync(at("src/img/" + f)).toString("base64");
-  main = main.replace(`src="img/${f}"`, `src="data:image/webp;base64,${data}" data-k="${key}"`);
+for (const f of readdirSync(at("src/img"), { recursive: true }).map(f => f.replaceAll("\\", "/")).filter(f => f.endsWith(".webp"))) {
+  const key = f.replace(".webp", ""), tag = `src="img/${f}"`;
+  if (!main.includes(tag)) { console.log("not used:", f); continue; }
+  main = main.replace(tag, `src="data:image/webp;base64,${readFileSync(at("src/img/" + f)).toString("base64")}" data-k="${key}"`);
 }
 if (/src="img\//.test(main)) throw new Error("build: an image was not embedded");
 once('<main id="app"></main>', `<main id="app">${main}</main>`);
 html = html.replace(/(<nav class="rail"[^>]*>)<\/nav>/, (_, a) => a + rail + "</nav>");
-html = html.replaceAll('src="img/${file}.webp"', 'src="${IMG[file]}"');
+once("const srcOf = name => `img/${name}.webp`;", "const srcOf = name => IMG[name];");
 once('<script src="en.js"></script>\n<script>\n(() => {', `<script>\n${readFileSync(at("src/en.js"), "utf8")}</script>\n<script>\n(() => {\nconst IMG = Object.fromEntries([...document.querySelectorAll("#app img[data-k]")].map(i => [i.dataset.k, i.src]));`);
 writeFileSync(at("index.html"), html);
 console.log("index.html", Math.round(Buffer.byteLength(html) / 1024) + " KB");

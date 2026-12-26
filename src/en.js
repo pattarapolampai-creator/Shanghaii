@@ -1,5 +1,7 @@
 /* English text. Key = the Thai text exactly as written in index.html (split at " · "). Keep it short and plain. */
 window.TRIP_EN = {
+ "รูปสถานที่: Unsplash (阳 晨, Leon Kobus)": "Place photos: Unsplash (阳 晨, Leon Kobus)",
+ "รูปอื่นรวบรวมจากเว็บ": "others collected from the web",
  "รายละเอียดที่พัก": "Hotel details",
  "เซี่ยงไฮ้ & ฮ่องกง": "Shanghai & Hong Kong",
  "อัตโนมัติ": "Auto",

@@ -5,7 +5,7 @@ A single web page with a daily plan for 26 Dec 2026 – 4 Jan 2027. Thai and Eng
 ## Files
 - `src/index.html`: the page: styles, trip data and code. **Edit this one.**
 - `src/en.js`: English text. The key is the Thai text.
-- `src/img/`: day photos (`overview.webp`, `day-MM-DD.webp`).
+- `src/img/`: day photos (`overview.webp`, `day-MM-DD.webp`). `src/img/spots/`: place photos, 4:3, up to 640x480.
 - `index.html`: **built file, do not edit.** GitHub Pages serves it. Also works as one file sent in a chat.
 
 ## Commands
@@ -19,7 +19,8 @@ npm test        # run after every change
 - `DAYS`: one object per day. `ev` rows are `[time, type, title, detail, map link]`. Times must not overlap.
   - `tips`: `[title, lines, part of an event title]`. With the third value the tip shows under that event; without it, in the side column.
   - `pic`: use another day's photo. 28 and 29 Dec were swapped, so each uses the other's file. `heroArt`: use a drawing.
-  - The type decides the icon and colour (`KIND`). The title decides the drawing (`ART_RULES`).
+  - The type decides the icon and colour (`KIND`). The title decides the picture: a photo (`PHOTO_RULES`, `PLACE_PHOTO` for the map) or, without one, a drawing (`ART_RULES`).
+- To add a place photo: save it in `src/img/spots/`, then add a line to `PHOTO_RULES` and `PLACE_PHOTO`. Crop out people who can be recognised. Add the source to the footer.
 - `HOTELS`: hotel cards. `PLACES`: map pins, `approx:true` draws a dashed pin. `SEQ`: pin order for each day. Change `SEQ` when a day's stops change.
 - Key times on the overview are written by hand in `overviewView()`.
 

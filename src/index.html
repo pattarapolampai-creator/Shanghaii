@@ -248,6 +248,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 .swipe-hint{display:none;text-align:center;font-size:13px;color:var(--ink-3);padding-bottom:4px}
 
 .foot{border-top:1px solid var(--line);margin-top:32px;padding-block:20px calc(24px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--ink-3)}
+.cred{flex-basis:100%;font-size:13px}
 .foot .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 
 /* ---------- map ---------- */
@@ -334,6 +335,7 @@ body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-ins
 @media (max-width:640px){.pin{width:22px;height:22px;font-size:12px}.mlbl{font-size:12px}}
 
 /* ---------- illustrations ---------- */
+img.art{object-fit:cover;background:var(--surface-2)}
 .art{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:12px}
 .ev .b.has-art{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:14px;align-items:start}
 .ev .ea{padding-top:4px}
@@ -540,7 +542,7 @@ html:not(.js) [data-view]{scroll-margin-top:84px;animation:none}
   <button type="button" data-step="1" aria-label="วันถัดไป"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg><span>ถัดไป</span></button>
 </nav>
 
-<footer class="foot"><div class="wrap"><span>เวลานัดหมายและเวลาเดินทางเป็นเวลาเป้าหมาย ตามเวลาท้องถิ่น · รอบเที่ยวบินอิงแผนการจอง</span><span>ปัดซ้าย–ขวา หรือกดปุ่มลูกศร เพื่อเปลี่ยนวัน</span></div></footer>
+<footer class="foot"><div class="wrap"><span>เวลานัดหมายและเวลาเดินทางเป็นเวลาเป้าหมาย ตามเวลาท้องถิ่น · รอบเที่ยวบินอิงแผนการจอง</span><span>ปัดซ้าย–ขวา หรือกดปุ่มลูกศร เพื่อเปลี่ยนวัน</span><span class="cred">รูปสถานที่: Unsplash (阳 晨, Leon Kobus) · Wikimedia Commons · Xiaohongshu 663448225 · รูปอื่นรวบรวมจากเว็บ</span></div></footer>
 
 <script src="en.js"></script>
 <script>
@@ -804,9 +806,10 @@ rail.innerHTML = `<a class="tab ov" href="#overview">${icon("i-grid")}<span>ภ�
   DAYS.map(x=>`<a class="tab" href="#day-${x.id}" style="--c:${C[x.city]}" aria-label="${x.dowL} ${x.label} ${x.y} · ${esc(x.title)}"><span class="d">${x.d}</span><span class="m">${MON[x.m]} · ${x.dow}</span></a>`).join("");
 
 /* ---------- views ---------- */
+const srcOf = name => `img/${name}.webp`;
 function photo(x, file, eager){
   const credit = x.img ? `<figcaption>ภาพ: <a href="${esc(x.img)}" target="_blank" rel="noreferrer">${esc(host(x.img))}</a></figcaption>` : "";
-  return `<figure class="photo"><img class="bgi" src="img/${file}.webp" alt="" aria-hidden="true" ${eager?"":'loading="lazy"'}><img class="fg${x.poster?" contain":""}" src="img/${file}.webp" alt="${esc(x.alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">${credit}</figure>`;
+  return `<figure class="photo"><img class="bgi" src="${srcOf(file)}" alt="" aria-hidden="true" ${eager?"":'loading="lazy"'}><img class="fg${x.poster?" contain":""}" src="${srcOf(file)}" alt="${esc(x.alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">${credit}</figure>`;
 }
 
 function overviewView(){
@@ -897,7 +900,7 @@ function dayView(x, i){
     const time = esc(e[0]).replace(/ \+1$/,' <small>+1</small>');
     const photo = ak && ak!=="plane" && !GENERIC.test(e[2]) ? `<a class="map" href="${photoQ(e[2],x.city)}" target="_blank" rel="noopener noreferrer" aria-label="ดูรูปจริงของ ${esc(e[2])}">${icon("i-see")}ดูรูปจริง</a>` : "";
     const links = (e[4]?`<a class="map" href="${esc(e[4])}" target="_blank" rel="noopener noreferrer" aria-label="เปิดแผนที่ ${esc(e[2])} ใน Amap">${icon("i-pin")}เปิดแผนที่</a>`:"") + photo;
-    return `<li class="ev k-${k}" id="ev-${x.id}-${ei}" data-t="${esc(e[0])}"><div class="t">${time}</div><div class="r"><span class="ic">${icon(ic)}</span></div><div class="b${ak?" has-art":""}"><div class="bt"><span class="tag">${esc(e[1])}</span><h4>${esc(e[2])}</h4>${e[3]?`<p>${esc(e[3])}</p>`:""}${links?`<div class="links">${links}</div>`:""}</div>${ak?`<div class="ea">${artSvg(ak,e[2])}</div>`:""}${tipsOf(e,ei)}</div></li>`;
+    return `<li class="ev k-${k}" id="ev-${x.id}-${ei}" data-t="${esc(e[0])}"><div class="t">${time}</div><div class="r"><span class="ic">${icon(ic)}</span></div><div class="b${ak?" has-art":""}"><div class="bt"><span class="tag">${esc(e[1])}</span><h4>${esc(e[2])}</h4>${e[3]?`<p>${esc(e[3])}</p>`:""}${links?`<div class="links">${links}</div>`:""}</div>${ak?`<div class="ea">${pic(photoOf(e[2]),ak,e[2])}</div>`:""}${tipsOf(e,ei)}</div></li>`;
   }).join("");
   const strip = x.ev.map((e,ei)=>[e,ei,artKey(e)]).filter(([e,,ak])=>ak && ak!=="plane" && !GENERIC.test(e[2]));
   return `<section data-view="day-${x.id}" aria-labelledby="t-${x.id}" style="--c:${C[x.city]};--kc:${x.city==="hk"?"var(--blue)":"var(--red)"}">
@@ -916,7 +919,7 @@ function dayView(x, i){
     ${x.heroArt ? `<figure class="photo artfig">${artSvg(x.heroArt,x.alt).replace("<svg ",'<svg preserveAspectRatio="xMidYMid slice" ')}<figcaption>ภาพประกอบ</figcaption></figure>` : photo(x,"day-"+(x.pic||x.id),true)}
   </div>
   ${strip.length>1?`<div class="wrap"><div class="strip-h"><h3>วันนี้ไปไหนบ้าง</h3><span>${strip.length} จุด · แตะเพื่อดูในตาราง</span></div>
-    <div class="strip">${strip.map(([e,ei,ak])=>`<button type="button" class="scard" data-ev="ev-${x.id}-${ei}">${artSvg(ak,e[2])}<span class="st-t">${esc(e[0])}</span><b>${esc(e[2])}</b></button>`).join("")}</div></div>`:""}
+    <div class="strip">${strip.map(([e,ei,ak])=>`<button type="button" class="scard" data-ev="ev-${x.id}-${ei}">${pic(photoOf(e[2]),ak,e[2])}<span class="st-t">${esc(e[0])}</span><b>${esc(e[2])}</b></button>`).join("")}</div></div>`:""}
   <div class="wrap dgrid">
     <div>
       <h3 class="lbl">ตารางวันนี้</h3>
@@ -1038,6 +1041,12 @@ const ART_RULES = [[/Rockbund/,"rockbund"],[/Yu Garden|Yuyuan/,"yuyuan"],[/ฟ�
  [/1000 Trees/,"trees"],[/วัดจิ้งอัน/,"jingan"],[/Muva|Qipu|Huaihai/,"boutique"],[/รถชมสัตว์|โซนเดิน/,"zoo"],[/The Bund/,"bund"],[/วัดหลงหัว/,"pagoda"],[/Disney Flagship/,"store"],[/บันไดเลื่อน/,"bund"],
  [/Zootopia|TRON|Frostival|Ignite/,"park"],[/North Bund/,"egg"],[/Ngong Ping/,"cablecar"],[/Lai Lai/,"xlb"],[/橘生/,"noodles_red"],[/Xiasanbao/,"noodles_gold"],[/Wuxi/,"noodles_clear"],
  [/Sukiyaki/,"hotpot"],[/Dongsheng|Long Time Ago/,"bbq"],[/Hun Dun/,"wonton"],[/./,"dishes"]];
+/* real photos in src/img/spots/, 4:3. Without one, the place keeps its drawing. */
+const PHOTO_RULES = [[/^XiaoQiu/,"xiaoqiu"],[/^Yu Garden/,"yugarden"],[/^Yuyuan/,"yuyuan"],[/Sukiyaki/,"sukiyaki"],[/^Rockbund/,"rockbund"],[/1000 Trees/,"trees"],[/^วัดจิ้งอัน/,"jingan"],[/^วัดหลงหัว/,"longhua"],[/^Wukang/,"wukang"],
+ [/^Huaihai/,"huaihai"],[/^Xintiandi/,"xintiandi"],[/^North Bund/,"northbund"],[/^The Bund/,"bund"],[/^Nanjing Road/,"nanjing"],[/^Disney Flagship/,"disneystore"],[/บันไดเลื่อน/,"towers"],[/^Zootopia/,"zootopia"]];
+const PLACE_PHOTO = {bund:"bund",rockbund:"rockbund",nanjing:"nanjing",tianjin:"xiaoqiu",suki:"sukiyaki",yuyuan:"yugarden",disneystore:"disneystore",northbund:"northbund",trees:"trees",jingan:"jingan",longhua:"longhua",wukang:"wukang",huaihai:"huaihai",xintiandi:"xintiandi",disney:"zootopia"};
+const pic = (photo, art, label) => photo ? `<img class="art" src="${srcOf("spots/"+photo)}" alt="${esc(label)}" loading="lazy" decoding="async">` : artSvg(art, label);
+const photoOf = title => PHOTO_RULES.find(([re])=>re.test(title))?.[1];
 const GENERIC = /^(กิน|มื้อ|เข้าฮ่องกง|โซน)/;
 function artKey(e){
   if (/เที่ยวบิน/.test(e[1])) return "plane";
@@ -1058,7 +1067,7 @@ const PLACES = [
  {id:"bund",n:"The Bund",th:"ถ่ายตึกฝั่ง Pudong และหอไข่มุกตอนกลางคืน",k:"see",p:[31.2405,121.4905],m:"East Nanjing Road · สาย 2/10",u:amapQ("外滩")},
  {id:"rockbund",n:"Rockbund Winter Carnival",th:"ตลาดคริสต์มาส คืนสุดท้ายของงาน ปิด 22:00",k:"see",p:[31.2442,121.4878],m:"East Nanjing Road · สาย 2/10",u:amapQ("外滩源")},
  {id:"nanjing",n:"Nanjing Road",th:"ถนนคนเดิน · ขูดหวย · Nut Fun Land (果栗园) พุทราชีส · HeyTea",k:"shop",p:[31.2360,121.4800],m:"East Nanjing Road · สาย 2/10",u:amapQ("南京东路步行街")},
- {id:"tianjin",zh:"天津路496号",n:"Tianjin Road · XiaoQiu & Lai Lai",th:"XiaoQiu Home Cooking (496) มื้อกลางวันวันที่ 27 · Lai Lai Xiaolong (506) มื้อแรกวันที่ 30 อยู่ติดกัน",k:"meal",p:[31.2393,121.4786],m:"East Nanjing Road · สาย 2/10",u:"https://www.amap.com/place/B0KDFX3HY8"},
+ {id:"tianjin",zh:"天津路496号 小秋家常菜",n:"Tianjin Road · XiaoQiu & Lai Lai",th:"XiaoQiu Home Cooking (496) มื้อกลางวันวันที่ 27 · Lai Lai Xiaolong (506) มื้อแรกวันที่ 30 อยู่ติดกัน",k:"meal",p:[31.2393,121.4786],m:"East Nanjing Road · สาย 2/10",u:"https://www.amap.com/place/B0KDFX3HY8"},
  {id:"suki",n:"New Sukiyaki",th:"Mosaic Mall ชั้น 3 ตรงข้าม Apple",k:"meal",p:[31.2380,121.4846],m:"East Nanjing Road · สาย 2/10",approx:true},
  {id:"dongsheng",n:"Dongsheng Buffet · Mosaic Plaza",th:"ปิ้งย่างบุฟเฟต์ 353 Nanjing East Road เผื่อเวลารับคิว",k:"meal",p:[31.2388,121.4858],m:"East Nanjing Road · สาย 2/10",u:"https://ditu.amap.com/place/B0GRA53ELN"},
  {id:"yuyuan",n:"Yu Garden & Yuyuan Old Street",th:"สวนจีนโบราณสมัยหมิง (ค่าเข้า ¥30 ปิดวันจันทร์) และถนนคนเดินเมืองเก่ารอบสวน",k:"see",p:[31.2268,121.4918],m:"Yuyuan Garden · สาย 10/14",u:amapQ("豫园商城")},
@@ -1195,7 +1204,7 @@ function renderMap(){
   mc.hidden = !pl;
   if (pl) mc.innerHTML = `<i class="pin-dot k-${pl.k}"></i><span><b>${esc(pl.n)}</b><small>${KT[pl.k]} · ${pl.days.map(x=>x.label).join(", ")}</small></span><em>รายละเอียด ↓</em>`;
   document.getElementById("mdetail").innerHTML = pl ? `
-    ${PLACE_ART[pl.id]?`<div class="mart">${artSvg(PLACE_ART[pl.id],pl.n)}</div>`:""}
+    ${PLACE_ART[pl.id]?`<div class="mart">${pic(PLACE_PHOTO[pl.id],PLACE_ART[pl.id],pl.n)}</div>`:""}
     <span class="mtype k-${pl.k}">${KT[pl.k]}</span>
     <h3>${esc(pl.n)}</h3>${zhOf(pl.id)?`<p class="zhn" lang="zh-CN">${esc(zhOf(pl.id))}</p>`:""}
     <p>${esc(pl.th)}</p>
